@@ -16,8 +16,8 @@ export default function FillText({ text, byWord = false, className = "" }: Props
           <Fragment key={i}>
             <span className="inline-block whitespace-nowrap">
               {byWord
-                ? <span data-fill className="will-change-[opacity]">{word}</span>
-                : [...word].map((ch, k) => <span key={k} data-fill className="will-change-[opacity]">{ch}</span>)}
+                ? <span data-fill>{word}</span>
+                : [...word].map((ch, k) => <span key={k} data-fill>{ch}</span>)}
             </span>{" "}
           </Fragment>
         ))}

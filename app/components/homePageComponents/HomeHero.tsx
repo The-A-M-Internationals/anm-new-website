@@ -102,7 +102,7 @@ const HomeHero = ({ counters = DEFAULT_COUNTERS }: { counters?: Counters }) => {
                                     onClick={() => router.push(getLocalizedPath(locale as AppLocale, "/finance-transformation"))}
                                     className="group cursor-pointer p-3.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#C9A84C]/50 transition-all duration-300 flex flex-col justify-between"
                                 >
-                                    <div className="text-[9px] font-bold uppercase tracking-widest text-white/50 group-hover:text-white/80 transition-colors mb-1">
+                                    <div className="text-[11px] sm:text-[9px] font-bold uppercase tracking-widest text-white/50 group-hover:text-white/80 transition-colors mb-1">
                                         {content.financeLabel.value}
                                     </div>
                                     <div className="text-xs font-bold text-white group-hover:text-[#C9A84C] transition-colors leading-tight">
@@ -115,7 +115,7 @@ const HomeHero = ({ counters = DEFAULT_COUNTERS }: { counters?: Counters }) => {
                                     onClick={() => router.push(getLocalizedPath(locale as AppLocale, "/ai-automations"))}
                                     className="group cursor-pointer p-3.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 hover:border-[#9B79E0]/50 transition-all duration-300 flex flex-col justify-between"
                                 >
-                                    <div className="text-[9px] font-bold uppercase tracking-widest text-white/50 group-hover:text-white/80 transition-colors mb-1">
+                                    <div className="text-[11px] sm:text-[9px] font-bold uppercase tracking-widest text-white/50 group-hover:text-white/80 transition-colors mb-1">
                                         {content.aiLabel.value}
                                     </div>
                                     <div className="text-xs font-bold text-white group-hover:text-[#9B79E0] transition-colors leading-tight">

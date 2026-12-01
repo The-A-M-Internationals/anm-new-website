@@ -63,7 +63,7 @@ const PageHero: React.FC<PageHeroProps> = ({
                <source media="(min-width: 1024px)" srcSet={desktopSrc.srcSet} sizes="100vw" />
                <source media="(min-width: 640px)" srcSet={tabletSrc.srcSet} sizes="100vw" />
                {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-               <img {...mobileImg} className="absolute inset-0 h-full w-full object-fill sm:object-contain lg:object-fill" />
+               <img {...mobileImg} className="absolute inset-0 h-full w-full object-fill max-sm:brightness-[0.58] sm:object-contain lg:object-fill" />
             </picture>
 
             {/* Text */}

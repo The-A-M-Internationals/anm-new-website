@@ -187,9 +187,14 @@ const Navbar = () => {
   return (
     <>
       <nav className="bg-white shadow-sm w-full z-50 lg:relative">
-        <div className="w-[90%] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full sm:w-[90%] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16 md:h-20">
-            <Link href={getLocalizedLink('/')} className="shrink-0 flex items-center"><Image src="/new-logo.png" alt="Logo" width={890} height={280} priority sizes="242px" className="h-14 md:h-[76px] w-auto object-contain py-1" /></Link>
+            <div className="flex min-w-0 items-center">
+              <Link href={getLocalizedLink('/')} className="shrink-0 flex items-center cursor-pointer"><Image src="/new-logo.png" alt="Logo" width={890} height={280} priority sizes="242px" className="h-12 sm:h-14 md:h-[76px] w-auto object-contain py-1" /></Link>
+              {/* Phones: Oracle Partner logo sits beside ours (the language switch moves into the menu to make room) */}
+              <span className="sm:hidden mx-2 min-[380px]:mx-3 h-6 w-px shrink-0 bg-gray-200" aria-hidden />
+              <OraclePartnerBadge tone="light" className="sm:hidden h-5 min-[350px]:h-6 w-auto shrink-0" />
+            </div>
 
             <div className="hidden xl:flex items-center gap-1">
               {/* Oracle Partner logo, right before Services (a little smaller on 1280–1399px screens so the menu fits) */}
@@ -223,7 +228,7 @@ const Navbar = () => {
             </div>
 
             <div className="xl:hidden flex items-center gap-3">
-              {/* Oracle Partner logo on tablets (phones: the bar is too narrow, it shows in the footer) */}
+              {/* Oracle Partner logo on tablets (phones show it beside the logo) */}
               <OraclePartnerBadge tone="light" className="hidden sm:block h-8 w-auto" />
               <Link
                 href={getLocalizedLink("/contact#form")}
@@ -233,7 +238,7 @@ const Navbar = () => {
                 <RollLabel>{content.bookConsultation.value}</RollLabel>
               </Link>
 
-              <div className="md:block xl:hidden">
+              <div className="hidden sm:block">
                 <LanguageSwitcher />
               </div>
 
@@ -267,6 +272,10 @@ const Navbar = () => {
                     content={content}
                   />
                 ))}
+              </div>
+
+              <div className="sm:hidden flex justify-end px-4 pt-4">
+                <LanguageSwitcher />
               </div>
 
               <div className="px-4 pt-4">

@@ -53,10 +53,9 @@ const LeadershipTeam = ({ founders, team }: { founders?: CmsDoc[]; team?: CmsDoc
     })).filter((e) => e.name) : [
         { name: "Rudra Prakash", role: "EPM Consultant", image: "/business/rudra-prakash.jpg" },
         { name: "Sanjana R R", role: "UI Designer - Pixel Alchemist", image: "/business/sanjana.jpg" },
-        { name: "Gobika Babu", role: "UI Designer - Pixel Perfectionist", image: "/business/gobika.png" },
         { name: "Sri Varsha", role: "Technical Lead - Chief Bug Slayer", image: "/business/sri-varsha.jpg" },
-        { name: "Nehaa C", role: "EPM Consultant - Forecast Fixer", image: "/business/nehaa.png" },
-        { name: "Narayanan", role: "Software Engineer - Backend Beast", image: "/business/surya.png" }
+        { name: "Narayanan", role: "Software Engineer - Backend Beast", image: "/business/surya.png" },
+        { name: "Mohana Sowjanya", role: "Administration Executive", image: "/business/mohana-sowjanya.jpg" }
     ];
 
     const handleMobileClick = (idx: number) => {
