@@ -200,10 +200,10 @@ const Footer = () => {
                             alt="The A&M Internationals"
                             width={300}
                             height={300}
-                            className="w-44 min-[1024px]:-ms-3 min-[1400px]:ms-0 min-[1400px]:w-48 h-auto object-contain shrink-0"
+                            className="w-36 min-[380px]:w-44 min-[1024px]:-ms-3 min-[1400px]:ms-0 min-[1400px]:w-48 h-auto object-contain shrink-0"
                         />
                         <span className="h-10 min-[1024px]:hidden min-[1400px]:block min-[1400px]:h-12 w-px shrink-0 bg-white/25" aria-hidden />
-                        <OraclePartnerBadge tone="dark" className="h-9 min-[1024px]:h-8 min-[1400px]:h-10 w-auto shrink-0" />
+                        <OraclePartnerBadge tone="dark" className="h-6 min-[380px]:h-9 min-[1024px]:h-8 min-[1400px]:h-10 w-auto shrink-0" />
                     </div>
 
                     {/* Contact Details with ID for Smooth Scroll from About Us dropdown */}

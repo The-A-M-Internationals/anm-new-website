@@ -62,7 +62,7 @@ export const ServiceCard: React.FC<CardProps> = ({
                         </div>
 
                         {/* 🔁 Flip content back so text is readable */}
-                        <div className="relative z-10 p-6 pt-12 flex flex-col rtl:[transform:scaleX(-1)]">
+                        <div className="relative z-10 p-6 pt-16 flex flex-col rtl:[transform:scaleX(-1)]">
 
                             <h3 className={`text-xl font-bold transition-colors duration-300 leading-tight ${isActive ? 'text-[#D4AF37]' : 'text-[#111827]'} group-hover:text-[#D4AF37]`}>
                                 {title}

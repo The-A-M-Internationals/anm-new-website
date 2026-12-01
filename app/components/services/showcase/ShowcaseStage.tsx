@@ -6,12 +6,14 @@ import VideoLayer from "./VideoLayer";
 import { useStageMotion } from "./useStageMotion";
 import type { ShowcaseService } from "./types";
 
-/* The film box has a notch cut into the side that faces the copy (mirrored for Arabic). */
-const NOTCH_CLASS = [
+/* The film box has a notch on the side that faces the copy (mirrored for Arabic). It is a small
+   page-coloured shape laid over the box edge, not a cut-out of the box: cutting a playing video
+   with clip-path makes the browser redraw it through a mask on every frame, which made scrolling stutter. */
+const NOTCH_SHAPE = [
   /* box on the end side: notch on its start edge */
-  "ltr:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,0_70%,5%_65%,5%_33%,0_28%)] rtl:[clip-path:polygon(100%_0,0_0,0_100%,100%_100%,100%_70%,95%_65%,95%_33%,100%_28%)]",
+  "start-0 ltr:[clip-path:polygon(0_0,100%_12%,100%_88%,0_100%)] rtl:[clip-path:polygon(100%_0,0_12%,0_88%,100%_100%)]",
   /* box on the start side: notch on its end edge */
-  "ltr:[clip-path:polygon(100%_0,0_0,0_100%,100%_100%,100%_70%,95%_65%,95%_33%,100%_28%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,0_100%,0_70%,5%_65%,5%_33%,0_28%)]",
+  "end-0 ltr:[clip-path:polygon(100%_0,0_12%,0_88%,100%_100%)] rtl:[clip-path:polygon(0_0,100%_12%,100%_88%,0_100%)]",
 ];
 
 /**
@@ -26,13 +28,16 @@ export default function ShowcaseStage({ services, byWord }: { services: Showcase
   const { playing, motion } = useStageMotion(stageRef);
 
   return (
-    <div ref={stageRef} className="no-global-reveal flex flex-col lg:gap-[clamp(64px,12vh,140px)]">
+    <div ref={stageRef} className="no-global-reveal">
       {services.map((service, i) => {
         const boxAtEnd = i % 2 === 0;
         return (
+          /* Desktop hold, done by the browser itself (sticky): the wrapper is taller than the row by the
+             hold distance, and the row stays centred on screen while that extra height scrolls by. */
+          <div key={service.id} data-hold className={`lg:motion-safe:h-[calc(min(84svh,680px)+70svh)] ${i ? "lg:mt-[clamp(64px,12vh,140px)]" : ""}`}>
           <div
-            key={service.id}
-            className={`lg:grid lg:items-center lg:gap-x-[clamp(20px,5vw,80px)] ${
+            data-row
+            className={`lg:motion-safe:sticky lg:motion-safe:top-[calc(50svh-min(42svh,340px))] lg:grid lg:items-center lg:gap-x-[clamp(20px,5vw,80px)] ${
               boxAtEnd ? "lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.82fr)]"
             }`}
           >
@@ -41,11 +46,13 @@ export default function ShowcaseStage({ services, byWord }: { services: Showcase
               aria-hidden
               className={`relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#08090c] sm:aspect-[16/10] lg:aspect-auto lg:h-[min(84svh,680px)] ${
                 boxAtEnd ? "lg:order-2" : ""
-              } ${NOTCH_CLASS[boxAtEnd ? 0 : 1]}`}
+              }`}
             >
               <VideoLayer scene={service.id} active={!!playing[i]} flip={false} motion={motion} centred />
+              <span className={`pointer-events-none absolute top-[28%] h-[42%] w-[5%] bg-[#F4F6F9] ${NOTCH_SHAPE[boxAtEnd ? 0 : 1]}`} />
             </div>
             <StageCopy service={service} index={i} byWord={byWord} />
+          </div>
           </div>
         );
       })}
