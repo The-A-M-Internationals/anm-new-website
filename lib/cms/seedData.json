@@ -288,40 +288,6 @@
    }
   },
   {
-   "id": "VIQixLR6MWW99nCdeJyx",
-   "data": {
-    "createdAt": {
-     "seconds": 1794488154,
-     "nanoseconds": 0
-    },
-    "imageSrc": "/business/nehaa.png",
-    "name": "Nehaa C",
-    "nameAr": "",
-    "order": 1,
-    "role": "EPM Consultant - Forecast Fixer",
-    "roleAr": "",
-    "updatedAt": {
-     "seconds": 1794998733,
-     "nanoseconds": 0
-    }
-   }
-  },
-  {
-   "id": "WDPZlWD4wyT4cUXCbHYz",
-   "data": {
-    "createdAt": {
-     "seconds": 1794488155,
-     "nanoseconds": 0
-    },
-    "imageSrc": "/business/gobika.png",
-    "name": "Gobika Babu",
-    "nameAr": "",
-    "order": 4,
-    "role": "UI Designer - Pixel Perfectionist",
-    "roleAr": ""
-   }
-  },
-  {
    "id": "YtPmrUoXVogzvnmetCqG",
    "data": {
     "createdAt": {
@@ -367,6 +333,21 @@
     "nameAr": "",
     "order": 2,
     "role": "EPM Consultant",
+    "roleAr": ""
+   }
+  },
+  {
+   "id": "mohana-sowjanya",
+   "data": {
+    "createdAt": {
+     "seconds": 1796101633,
+     "nanoseconds": 0
+    },
+    "imageSrc": "/business/mohana-sowjanya.jpg",
+    "name": "Mohana Sowjanya",
+    "nameAr": "",
+    "order": 7,
+    "role": "Administration Executive",
     "roleAr": ""
    }
   }

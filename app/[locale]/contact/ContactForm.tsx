@@ -211,7 +211,7 @@ const ContactForm: React.FC = () => {
                       aria-label="Country code"
                       value={formData.countryCode}
                       onChange={handleChange}
-                      className="w-1/3 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent bg-white"
+                      className="w-[7.25rem] shrink-0 px-2.5 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent bg-white"
                       dir="ltr"
                     >
                       <option value="+971">🇦🇪 +971</option>
@@ -232,7 +232,7 @@ const ContactForm: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="50 123 4567"
-                      className="w-2/3 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-left"
+                      className="w-0 min-w-0 flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:border-transparent text-left"
                     />
                   </div>
                 </div>

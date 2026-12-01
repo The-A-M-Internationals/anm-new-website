@@ -36,8 +36,12 @@ export function useVideoPlayback(ref: RefObject<HTMLVideoElement | null>, src: s
     if (early) {
       const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 200));
       const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+      // Warm-up: starting a film costs one slow frame. Pay it now, while the page is still, by playing
+      // for an instant and resting again, so the real start (as the box scrolls in) is free.
+      const warm = () => { if (!want.current) el.play().then(() => { if (!want.current) el.pause(); }).catch(() => {}); };
+      el.addEventListener("canplay", warm, { once: true });
       const id = ric(fetchNow, { timeout: 3000 });
-      return () => cancel(id);
+      return () => { cancel(id); el.removeEventListener("canplay", warm); };
     }
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;

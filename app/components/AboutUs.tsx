@@ -58,7 +58,7 @@ const AboutUs = () => {
                 py-12 md:py-24
                 overflow-hidden
                 bg-[linear-gradient(105.23deg,#FFFFFF_0%,#FFFBED_126.38%)]
-                min-h-[650px]
+                md:min-h-[650px]
             "
         >
             <div className="w-full max-w-5xl flex flex-col items-center justify-center">
@@ -97,8 +97,8 @@ const AboutUs = () => {
                                 setIsPlaying(true);
                             }}
                         >
-                            {/* Touch screens only: on desktop the glass cursor is the play button */}
-                            <Play className="[@media(hover:hover)_and_(pointer:fine)]:hidden w-8 h-8 md:w-12 md:h-12 text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)] transform group-hover/play:scale-110 transition-transform duration-300" fill="currentColor" />
+                            {/* Touch screens only (desktop: the glass cursor is the play button); kept in the corner, clear of the title on the poster */}
+                            <span className="[@media(hover:hover)_and_(pointer:fine)]:hidden absolute bottom-3 start-3 md:bottom-5 md:start-5 grid h-11 w-11 md:h-14 md:w-14 place-items-center rounded-full bg-black/55 ring-1 ring-white/40"><Play className="w-5 h-5 md:w-6 md:h-6 text-white" fill="currentColor" /></span>
                         </div>
                     )}
                 </div>
