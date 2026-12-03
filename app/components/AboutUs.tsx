@@ -82,7 +82,7 @@ const AboutUs = () => {
                             setIsPlaying(false);
                             videoRef.current?.load();
                         }}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover [&:fullscreen]:object-contain"
                     >
                         Your browser does not support the video tag.
                     </video>
