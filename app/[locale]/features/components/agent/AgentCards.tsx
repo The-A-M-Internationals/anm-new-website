@@ -16,7 +16,7 @@ export default function AgentCards({ which }: { which: "control" | "audience" })
   const ref = useAgentReveal();
   const [active, setActive] = useState(0);
   return (
-    <div ref={ref} id={which === "control" ? "in-control" : "who-its-for"} className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+    <div ref={ref} id={which === "control" ? "in-control" : "who-its-for"} className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-7xl p-2 md:p-7">
         <AgentHeading text={c.title.value} gold={which === "control" ? 2 : 1} />
         <div className="mt-8 md:mt-12" onPointerLeave={() => setActive(0)}>

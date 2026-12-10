@@ -29,7 +29,7 @@ export default function AgentWhy() {
   }, [ref]);
 
   return (
-    <div ref={ref} id="why" className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+    <div ref={ref} id="why" className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-7xl p-2 md:p-7">
         <AgentHeading text={c.title.value} gold={2} />
         <p data-why-para aria-label={c.text1.value} className="mt-8 max-w-[1100px] text-[clamp(26px,3.5vw,52px)] font-semibold leading-[1.2] tracking-[-0.015em] text-[#050E30] md:mt-12">

@@ -12,6 +12,7 @@ import AdminShortcut from "../components/AdminShortcut";
 import SiteIntro from "../components/intro/SiteIntro";
 import GlobalCursor from "../components/GlobalCursor";
 import GoToTopButton from "../components/GoToTopButton";
+import SiteGuide from "../components/guide/SiteGuide";
 import HashScrollHandler from "../components/HashScrollHandler";
 import SmoothScrolling from "../components/SmoothScrolling";
 import { ContactInfoProvider } from "../components/ContactInfo";
@@ -114,6 +115,7 @@ export default async function RootLayout({
                         <Navbar />
                         {children}
                         <GoToTopButton />
+                        <SiteGuide />
                         <Footer />
                     </SmoothScrolling>
                     </ContactInfoProvider>

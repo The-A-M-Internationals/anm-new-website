@@ -16,7 +16,7 @@ const FADE = ["", "opacity-60", "opacity-40", "opacity-[0.28]"];
 export default function AgentScale({ id, title, gold = 1, intro, rows, tag }: { id: string; title: string; gold?: number; intro?: string; rows: ScaleRow[]; tag?: string }) {
   const ref = useAgentReveal();
   return (
-    <div ref={ref} id={id} className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+    <div ref={ref} id={id} className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-7xl p-2 md:p-7">
         <AgentHeading text={title} gold={gold} />
         {intro && <p data-a-item className={`mt-4 max-w-[38rem] text-lg leading-relaxed text-slate-600 md:text-xl ${A_ITEM}`}>{intro}</p>}

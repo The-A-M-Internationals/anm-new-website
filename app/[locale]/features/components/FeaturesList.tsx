@@ -17,7 +17,7 @@ const FeaturesList = () => {
     const highlight = String(content.titleHighlight.value);
 
     return (
-        <div ref={ref} id="features" className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+        <div ref={ref} id="features" className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
             <div className="mx-auto max-w-7xl p-2 md:p-7">
                 <AgentHeading text={`${content.titlePrefix.value} ${highlight}`} gold={highlight.split(/\s+/).filter(Boolean).length} />
                 <span data-a-item className={`mt-4 inline-block rounded-full bg-[#FFFBED] px-3 py-1.5 text-xs font-semibold text-[#ab8d2b] md:text-sm ${A_ITEM}`}>

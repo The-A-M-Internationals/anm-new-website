@@ -5,6 +5,7 @@ import { db } from "./firebase";
 import { collectionOf, type CollectionSchema, type Field } from "./schemas";
 import { toEventFields } from "./eventDates";
 import { loadSeed, mergeSeed, REMOVED } from "../cms/seed";
+import type { CmsDoc } from "../cms/shared";
 
 export type Draft = Record<string, unknown>;
 export type Dates = { start: string; end: string };
@@ -71,7 +72,25 @@ export async function saveItem(schema: CollectionSchema, id: string | null, draf
     await Promise.all(all.filter((a) => a.id !== savedId && a.data.featureArticle === true)
       .map((a) => setDoc(doc(db, "articles", a.id), { ...a.data, featureArticle: false }, { merge: true })));
   }
+  if (schema.ordered) await renumber(schema.id, seed, savedId as string, payload.order);
   return savedId as string;
+}
+
+/**
+ * Ordered lists keep clean positions 1, 2, 3…: the saved item takes the place it asked for, and the
+ * item that had that number (and everything after it) moves down one. No number = last.
+ */
+async function renumber(name: string, seed: CmsDoc[], savedId: string, wanted: unknown) {
+  const snap = await getDocs(collection(db, name));
+  const all = mergeSeed(seed, snap.docs.map((d) => ({ id: d.id, data: d.data() })));
+  const rank = (d: CmsDoc) => Number(d.data.order) || 999;
+  const me = all.find((d) => d.id === savedId);
+  if (!me) return;
+  const rest = all.filter((d) => d.id !== savedId).sort((a, b) => rank(a) - rank(b));
+  const n = Number(wanted);
+  const at = Number.isFinite(n) && n > 0 ? rest.findIndex((d) => rank(d) >= n) : -1;
+  rest.splice(at < 0 ? rest.length : at, 0, me);
+  await Promise.all(rest.map((d, i) => (d.data.order === i + 1 ? null : setDoc(doc(db, name, d.id), { ...d.data, order: i + 1 }, { merge: true }))));
 }
 
 /** A built-in item cannot be deleted from the site's code, so it is marked removed instead */

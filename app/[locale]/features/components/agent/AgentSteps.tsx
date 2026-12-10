@@ -12,7 +12,7 @@ export default function AgentSteps() {
   const ref = useAgentReveal();
   const { active, pick } = useStepFilm(ref);
   return (
-    <div ref={ref} id="how-it-works" className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+    <div ref={ref} id="how-it-works" className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
       <div className="mx-auto max-w-7xl p-2 md:p-7">
         <AgentHeading text={c.title.value} gold={1} />
         <div data-a-item className={`mt-10 grid items-center gap-10 md:mt-14 lg:grid-cols-[1.05fr_0.95fr] ${A_ITEM}`}>
