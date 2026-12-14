@@ -18,7 +18,12 @@ export function useServicePin(ref: RefObject<HTMLElement | null>, count: number,
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         ScrollTrigger.create({
           trigger: el, start: "top top", end: "bottom bottom",
-          onUpdate: (self) => onStep(Math.min(count - 1, Math.floor(self.progress * count))),
+          onUpdate: (self) => {
+            const at = Math.min(count - 0.001, self.progress * count), i = Math.floor(at);
+            onStep(i);
+            // how far the scroll is through the service in focus, for the gold rule above its row
+            el.style.setProperty("--ais-t", (at - i).toFixed(3));
+          },
         });
         const copy = document.querySelector("[data-ai-hero-copy]");
         if (copy) gsap.to(copy, { opacity: 0.15, y: -50, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 30%", scrub: true } });
