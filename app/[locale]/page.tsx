@@ -4,6 +4,7 @@ import PartnerShipCard from "../components/PartnerShipCard";
 import LogoStrip from "../components/LogoStrip";
 import SuccessStory from "../components/SuccessStory";
 import EventsSection from "../components/EventsSection";
+import EventTickerSection from "../components/EventTickerSection";
 import Innovation from "../components/Innovation";
 import HomeHero from "../components/homePageComponents/HomeHero";
 import { getCollection, getEntry } from "@/lib/cms/server";
@@ -21,6 +22,8 @@ export default async function Home() {
       <section className="snap-section">
         <HomeHero counters={toCounters(home?.data)} />
       </section>
+      {/* Shows only while an event is on or starts within a week */}
+      <EventTickerSection />
       <section className="snap-section">
         <ServicesShowcase />
       </section>

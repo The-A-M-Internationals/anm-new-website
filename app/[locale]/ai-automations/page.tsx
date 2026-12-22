@@ -23,8 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default function AIAutomationsPage() {
     return (
         <div>
-            <section className="snap-section"><AIAutomationsHero /></section>
-            <section className="snap-section"><AiAutomationsServices /></section>
+            {/* The hero holds still while the white services sheet slides up over it */}
+            <div className="relative bg-[#050b26]">
+                <section className="snap-section sticky top-0"><AIAutomationsHero /></section>
+                <section className="snap-section relative z-10"><AiAutomationsServices /></section>
+            </div>
             <section className="snap-section"><EventsSection /></section>
             <section className="snap-section"><Innovation /></section>
         </div>

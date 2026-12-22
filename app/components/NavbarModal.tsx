@@ -73,7 +73,7 @@ const NavbarModal = ({
       />
 
       {/* Modal Container */}
-      <div className="w-[95%] md:w-[85%] lg:w-[90%] mx-auto md:max-h-[85vh] md:overflow-y-auto p-2 md:p-4">
+      <div data-lenis-prevent className="relative w-[95%] md:w-[85%] lg:w-[90%] mx-auto max-h-[calc(100dvh-4rem)] md:max-h-[85vh] overflow-y-auto overscroll-contain p-2 md:p-4">
 
         {/* CONTENT CARD */}
         <div
@@ -85,7 +85,7 @@ const NavbarModal = ({
           <button
             onClick={onClose}
             aria-label="Close dialog"
-            className="absolute top-2 end-2 md:top-4 md:end-4 text-gray-400 hover:text-gray-600 z-10 p-2 cursor-pointer"
+            className="absolute top-3 end-4 md:top-4 md:end-4 text-gray-400 hover:text-gray-600 z-10 p-2 cursor-pointer"
           >
             <svg className="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">  
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

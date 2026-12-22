@@ -10,7 +10,7 @@ export default function AgentBuiltBy() {
   const c = useIntlayer("featuresAgent").builtBy;
   const ref = useAgentReveal();
   return (
-    <div ref={ref} id="built-by" className="no-global-reveal bg-white px-4 py-10 sm:px-6 md:py-14 lg:px-8 lg:py-16">
+    <div ref={ref} id="built-by" className="no-global-reveal bg-white px-4 py-6 sm:px-6 md:py-7 lg:px-8 lg:py-8">
       <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
         <AgentHeading text={c.title.value} gold={3} />
         <p data-a-item className={`mt-8 text-[clamp(22px,2.6vw,38px)] font-semibold leading-[1.25] tracking-[-0.01em] text-[#050E30] ${A_ITEM}`}>{c.text.value}</p>
