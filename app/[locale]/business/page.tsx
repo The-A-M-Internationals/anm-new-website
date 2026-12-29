@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BusinessPage from "./BusinessPage";
-import { getCollection } from "@/lib/cms/server";
-import { byOrder } from "@/lib/cms/siteContent";
+import { getCollection, getEntry } from "@/lib/cms/server";
+import { byOrder, toJourney } from "@/lib/cms/siteContent";
 import { getTranslation } from "intlayer";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -20,11 +20,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Page() {
     // Founders and team from the admin portal (built-in list if none saved)
-    const [founders, team] = await Promise.all([getCollection("founders"), getCollection("team")]);
+    // Our Journey milestones too (admin portal: Our Journey)
+    const [founders, team, journey] = await Promise.all([getCollection("founders"), getCollection("team"), getEntry("siteContent", "journey")]);
     return (
         <BusinessPage
             founders={founders?.length ? byOrder(founders) : undefined}
             team={team?.length ? byOrder(team) : undefined}
+            journey={toJourney(journey?.data)}
         />
     )
 }

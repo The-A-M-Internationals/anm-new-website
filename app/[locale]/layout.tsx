@@ -17,7 +17,8 @@ import HashScrollHandler from "../components/HashScrollHandler";
 import SmoothScrolling from "../components/SmoothScrolling";
 import { ContactInfoProvider } from "../components/ContactInfo";
 import { getEntry } from "@/lib/cms/server";
-import { toContact } from "@/lib/cms/siteContent";
+import { HeroImagesProvider } from "../components/HeroImages";
+import { toContact, toHeroes } from "@/lib/cms/siteContent";
 
 import { getHTMLTextDir } from 'intlayer';
 import { IntlayerClientProvider } from "next-intlayer";
@@ -76,7 +77,9 @@ export default async function RootLayout({
     const { locale } = await params;
     const isArabic = locale === 'ar';
     // Contact details edited in the admin portal (footer + Contact page); built-in values if unset
-    const contact = toContact((await getEntry("siteContent", "contact"))?.data);
+    // Page banners replaced in the admin portal; built-in banners if unset
+    const [contactDoc, heroesDoc] = await Promise.all([getEntry("siteContent", "contact"), getEntry("siteContent", "heroes")]);
+    const contact = toContact(contactDoc?.data), heroes = toHeroes(heroesDoc?.data);
 
     return (
         <html lang={locale} dir={getHTMLTextDir(locale)} className={`${tajawal.variable} ${cairo.variable} ${notoTabsArabic.variable}`} suppressHydrationWarning>
@@ -102,6 +105,7 @@ export default async function RootLayout({
                 <SiteIntro />
                 <IntlayerClientProvider locale={locale}>
                     <ContactInfoProvider value={contact}>
+                    <HeroImagesProvider value={heroes}>
                     <SmoothScrolling>
                         <ScrollReveal />
                         <PauseOffscreenAnimations />
@@ -118,6 +122,7 @@ export default async function RootLayout({
                         <Chatbot />
                         <Footer />
                     </SmoothScrolling>
+                    </HeroImagesProvider>
                     </ContactInfoProvider>
                 </IntlayerClientProvider>
             </body>

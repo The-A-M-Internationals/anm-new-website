@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import "./chatbot.css";
 import ChatBody, { Avatar } from "./ChatBody";
 import ChatComposer from "./ChatComposer";
@@ -13,6 +14,19 @@ import { useVoice } from "./useVoice";
  */
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
+  // a new page address restarts the bubble, so it pops in again on every page
+  const page = usePathname();
+  // false = the assistant is still being set up on this server: the panel says so (ChatSetupNotice)
+  const [ready, setReady] = useState(true);
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    // add ?assistant=setup to any page address to see the notice on a server that is already set up
+    const preview = new URLSearchParams(window.location.search).get("assistant") === "setup";
+    const status = preview ? Promise.resolve({ ready: false }) : fetch("/api/chat").then((r) => r.json());
+    status.then((d) => { if (alive) setReady(d?.ready !== false); }).catch(() => {});
+    return () => { alive = false; };
+  }, [open]);
   const chat = useChat();
   const voice = useVoice({ onSend: chat.send, onKeep: (text) => chat.setInput(text.slice(0, 2000)) });
 
@@ -26,8 +40,11 @@ export default function Chatbot() {
   if (!open) {
     return (
       <button type="button" className="cb-launcher" onClick={() => setOpen(true)} aria-label="Open chat">
-        <span className="cb-tip">Need a hand? Let&apos;s talk!</span>
-        <Avatar kind="ring" />
+        <span className="cb-tip" key={page}>
+          <span className="cb-tip-dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="cb-tip-text">Need a hand? Let&apos;s talk!</span>
+        </span>
+        <span className="cb-orb"><Avatar kind="ring" /></span>
       </button>
     );
   }
@@ -43,7 +60,7 @@ export default function Chatbot() {
         <button type="button" onClick={() => close(false)} aria-label="Minimize chat">−</button>
         <button type="button" onClick={() => close(true)} disabled={chat.loading} aria-label="Close and clear chat">✕</button>
       </header>
-      <ChatBody chat={chat} />
+      <ChatBody chat={chat} setup={!ready} />
       <ChatComposer chat={chat} voice={voice} />
     </section>
   );

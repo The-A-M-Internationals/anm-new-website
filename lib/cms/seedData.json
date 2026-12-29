@@ -7,8 +7,8 @@
     "buttonText": "Book a meeting",
     "buttonTextAr": "احجز اجتماعًا",
     "dateRange": "8 - 11",
-    "description": "Meet our co-founder Sijith Mathews at GITEX and ask for a preview of our EPM Build Agent.",
-    "descriptionAr": "التقِ بالمؤسِّس المشارك سيجيث ماثيوز في جيتكس واطلب عرضًا مسبقًا لـ EPM Build Agent.",
+    "description": "Our co-founder Sijith Mathews attended GITEX Global 2026 in Dubai, meeting clients and partners to talk about Oracle EPM and our EPM Build Agent.",
+    "descriptionAr": "حضر المؤسِّس المشارك سيجيث ماثيوز معرض جيتكس جلوبال 2026 في دبي، والتقى بالعملاء والشركاء للحديث عن Oracle EPM وعن EPM Build Agent.",
     "detailsLink": "https://www.gitex.com/",
     "detailsText": "Event details",
     "detailsTextAr": "تفاصيل الفعالية",
@@ -349,6 +349,16 @@
     "order": 7,
     "role": "Administration Executive",
     "roleAr": ""
+   }
+  }
+ ],
+ "clientLogos": [
+  {
+   "id": "tbc",
+   "data": {
+    "name": "TBC Corporation",
+    "imageSrc": "/tbc-logo.png",
+    "order": 1
    }
   }
  ]

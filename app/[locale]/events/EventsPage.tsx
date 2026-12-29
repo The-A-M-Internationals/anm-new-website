@@ -1,8 +1,7 @@
 "use client";
 
 import PageHero from "../../components/PageHero";
-import PastEvents from "./PastEvents";
-import UpcomingEvents from "./UpcomingEvents";
+import EventDoors from "./EventDoors";
 import NewsLetter from "./NewsLetterSection";
 import { useIntlayer, useLocale } from "next-intlayer";
 import type { CmsDoc } from "@/lib/cms/shared";
@@ -36,8 +35,8 @@ const EventsPage = ({ events }: { events?: CmsDoc[] }) => {
                 buttonImage={heroButtonImage}
             />
 
-            <UpcomingEvents docs={events} />
-            <PastEvents docs={events} />
+            {/* Upcoming and Past as two doors side by side */}
+            <EventDoors docs={events} />
             <NewsLetter />
         </div>
     );

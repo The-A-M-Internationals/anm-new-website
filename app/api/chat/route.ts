@@ -5,6 +5,8 @@ import { ask, DOCX_TYPE, IMAGE_TYPES, UnreadableFile, type ChatFile, type ChatTu
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
+// the status check (GET) must read the server's settings each time, never a copy saved at build time
+export const dynamic = "force-dynamic";
 
 const FILE_TYPES = [...IMAGE_TYPES, "application/pdf", "text/plain", DOCX_TYPE];
 const validFile = (f: unknown) => !f || (typeof (f as ChatFile).data === "string" &&
@@ -36,7 +38,7 @@ export async function POST(request: NextRequest) {
   if (answer) return NextResponse.json({ reply: answer, sources: [] });
 
   if (!process.env.ANTHROPIC_API_KEY) {
-    return NextResponse.json({ reply: "I can only answer common EPM questions for now. Add an API key to answer anything else.", sources: [] });
+    return NextResponse.json({ reply: "I'm still being set up, so for now I can only answer common questions about us and Oracle EPM. For anything else, please use the Contact page and our team will get back to you.", sources: [] });
   }
 
   history = history.slice(-11);
@@ -51,4 +53,9 @@ export async function POST(request: NextRequest) {
     }
     return NextResponse.json({ error: "The assistant is unavailable right now. Please try again." }, { status: 500 });
   }
+}
+
+/** Lets the chat panel tell visitors when the assistant is still being set up (no AI key on this server yet) */
+export async function GET() {
+  return NextResponse.json({ ready: Boolean(process.env.ANTHROPIC_API_KEY) });
 }

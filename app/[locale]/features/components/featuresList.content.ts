@@ -5,8 +5,8 @@ const featuresListContent = {
   key: "featuresList",
   content: {
     statusTag: t({
-      en: "In development · Preview at GITEX Global 2026",
-      ar: "قيد التطوير · عرض تمهيدي في GITEX Global 2026",
+      en: "In development · Early access open",
+      ar: "قيد التطوير · الوصول المبكر متاح",
     }),
     titlePrefix: t({
       en: "What it's being",

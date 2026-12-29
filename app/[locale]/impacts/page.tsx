@@ -12,7 +12,8 @@ export default function ImpactsPage() {
     return (
         <div>
             <section className="snap-section"><DrivingImpactDashboard /></section>
-            <section className="snap-section"><ChildWelfareImpact /></section>
+            {/* not a snap section: its 10% scene is pinned while the page scrolls */}
+            <ChildWelfareImpact />
             <section className="snap-section"><Innovation /></section>
         </div>
     )

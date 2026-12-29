@@ -10,7 +10,7 @@ import { useIntlayer, useLocale } from "next-intlayer";
 import { useEffect } from 'react';
 import { handleHashLink } from '@/lib/handleHashLink';
 import { useContactInfo, useContactText } from '../../components/ContactInfo';
-import { digits } from '@/lib/cms/siteContent';
+import { digits, extraHref } from '@/lib/cms/siteContent';
 
 const ContactForm: React.FC = () => {
   const content = useIntlayer("contactFormDetails");
@@ -373,6 +373,16 @@ const ContactForm: React.FC = () => {
                       {locale === 'ar' ? `\u200E${contact.phone}` : contact.phone}
                     </a>
                   </div>
+                  {/* Extra details added in the admin portal, e.g. a second phone number */}
+                  {contact.extras?.map((x) => {
+                    const href = extraHref(x.value);
+                    return (
+                      <p key={x.label + x.value} className="text-sm sm:text-base text-gray-800">
+                        <span className="text-gray-500">{locale === 'ar' ? x.labelAr || x.label : x.label}: </span>
+                        {href ? <a href={href} className="font-medium hover:text-[#D4AF37] transition-colors cursor-pointer" dir="ltr">{x.value}</a> : <span className="font-medium">{x.value}</span>}
+                      </p>
+                    );
+                  })}
                   <p className="text-gray-500 text-sm">{content.callTime.value}</p>
                 </div>
               </div>

@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
-import { downloadDocx, downloadPdf } from "@/lib/chatbot/planDocument";
+import { downloadDocx, downloadPdf, preloadDocumentTools } from "@/lib/chatbot/planDocument";
 import type { Chat } from "./useChat";
+import ChatSetupNotice from "./ChatSetupNotice";
 
 const SUGGESTIONS = [
   "Tell me about your company",
@@ -18,7 +19,7 @@ const GREETING = "Hello! 👋\nWelcome to A&M Internationals. I'm AI, your virtu
 export function Avatar({ kind }: { kind: "ring" | "lg" | "sm" }) {
   return (
     <span className={`cb-avatar cb-avatar-${kind}`}>
-      <Image src="/chatbot/avatar.png" alt="" width={76} height={76} />
+      <Image src="/chatbot/avatar.png" alt="" width={96} height={96} />
     </span>
   );
 }
@@ -33,14 +34,17 @@ function Bot({ children }: { children: ReactNode }) {
 }
 
 /** The scrolling part of the panel: greeting, starter questions, the conversation, sources and plan downloads. */
-export default function ChatBody({ chat }: { chat: Chat }) {
+export default function ChatBody({ chat, setup = false }: { chat: Chat; setup?: boolean }) {
   const end = useRef<HTMLDivElement>(null);
   const { messages, loading } = chat;
 
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, loading]);
+  const hasPlan = messages.some((m) => m.plan);
+  useEffect(() => { if (hasPlan) preloadDocumentTools(); }, [hasPlan]);
 
   return (
     <div className="cb-body" aria-live="polite">
+      {setup && <ChatSetupNotice />}
       <Bot>{GREETING}</Bot>
       {messages.length === 0 && (
         <div className="cb-chips">

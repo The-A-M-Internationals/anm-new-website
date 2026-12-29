@@ -3,6 +3,8 @@
 import type { Field } from "@/lib/admin/schemas";
 import type { Draft } from "@/lib/admin/saveItem";
 import ImageUpload from "./ImageUpload";
+import PairsInput from "./PairsInput";
+import LinesInput from "./LinesInput";
 
 const box = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition-all duration-150 ease-in-out focus:border-[#C9A84C] focus:ring-2 focus:ring-[#C9A84C]/25";
 
@@ -32,6 +34,24 @@ export default function FieldInput({ field, draft, set }: { field: Field; draft:
         <input type="checkbox" checked={draft[field.key] === true} onChange={(e) => set(field.key, e.target.checked)} className="h-4 w-4 cursor-pointer accent-[#C9A84C]" />
         {label}
       </label>
+    );
+  }
+  if (field.type === "pairs") {
+    return (
+      <div>
+        {label}
+        {help}
+        <PairsInput value={draft[field.key]} onChange={(rows) => set(field.key, rows)} />
+      </div>
+    );
+  }
+  if (field.type === "lines") {
+    return (
+      <div>
+        {label}
+        {help}
+        <LinesInput value={draft[field.key]} onChange={(rows) => set(field.key, rows)} />
+      </div>
     );
   }
   if (field.type === "image") {
