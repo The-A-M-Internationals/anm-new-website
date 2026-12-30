@@ -14,8 +14,8 @@ const FAQ: Record<string, string> = {
   'What is Oracle Cloud EPM?': 'Oracle\'s cloud suite for performance management, covering planning, consolidation and close, account reconciliation, profitability, tax and narrative reporting.',
   'What modules does Oracle Cloud EPM include?': 'The main ones are Planning, Financial Consolidation and Close, Account Reconciliation, Profitability and Cost Management, Tax Reporting, Narrative Reporting, Enterprise Data Management and Freeform.',
   'What is the difference between Planning and Financial Consolidation and Close (FCC)?': 'Planning looks ahead: budgets, forecasts and scenarios. FCC deals with actual results: consolidating entities, eliminations, currency translation and closing the books.',
-  'Tell me about your company': 'A&M Internationals is an Oracle partner offering Oracle EPM consulting, managed support and digital services, led by a team with 16 years of hands-on Oracle EPM experience.',
-  'What services do you offer?': 'We offer Oracle EPM consulting, managed support and digital services.',
+  'Tell me about your company': 'We are The A&M Internationals, a member of the Oracle PartnerNetwork based in Ajman Free Zone, UAE. Our main service is Oracle EPM: implementation, managed support and EPM staffing. We also offer AI and automation, digital transformation, and website design, UI/UX design and digital marketing. Our senior team has 16 years of Oracle EPM experience.',
+  'What services do you offer?': 'Our main service is Oracle EPM: implementation, managed support and EPM staffing. We also offer AI and automation, digital transformation, and website design and build, UI/UX design and digital marketing.',
 };
 
 const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
