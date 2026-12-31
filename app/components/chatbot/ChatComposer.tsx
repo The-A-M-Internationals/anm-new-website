@@ -22,7 +22,7 @@ function Notice({ text, role, label, onClose }: { text: string; role: "status" |
 }
 
 /** The bottom of the panel: file and microphone notices, then either the recording bar or the typing box. */
-export default function ChatComposer({ chat, voice }: { chat: Chat; voice: Voice }) {
+export default function ChatComposer({ chat, voice, placeholder }: { chat: Chat; voice: Voice; placeholder: string }) {
   const picker = useRef<HTMLInputElement>(null);
   const { file, fileError, input, loading } = chat;
   const time = `${Math.floor(voice.seconds / 60)}:${String(voice.seconds % 60).padStart(2, "0")}`;
@@ -51,7 +51,7 @@ export default function ChatComposer({ chat, voice }: { chat: Chat; voice: Voice
           </button>
           <div className="cb-input">
             <input value={input} onChange={(e) => chat.setInput(e.target.value)} maxLength={2000}
-              placeholder="Ask me anything..." aria-label="Your question" />
+              placeholder={placeholder} aria-label="Your question" />
             {voice.supported && (
               <button type="button" className="cb-icon" onClick={voice.start} disabled={loading} aria-label="Record your question">
                 <Icon d="M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3" />

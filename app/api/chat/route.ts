@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimited, sameOrigin } from "@/lib/email/guard";
 import { findAnswer } from "@/lib/chatbot/faq";
+import { getEntry } from "@/lib/cms/server";
+import { toContact } from "@/lib/cms/siteContent";
 import { ask, DOCX_TYPE, IMAGE_TYPES, UnreadableFile, type ChatFile, type ChatTurn } from "@/lib/chatbot/assistant";
 
 export const runtime = "nodejs";
@@ -45,7 +47,9 @@ export async function POST(request: NextRequest) {
   while (history[0].role !== "user") history.shift();
 
   try {
-    return NextResponse.json(await ask(history));
+    // Phone, email, working hours and office address come from the admin portal (Contact details), so one edit updates the chatbot too
+    const { email, phone, hours, office } = toContact((await getEntry("siteContent", "contact"))?.data);
+    return NextResponse.json(await ask(history, { email, phone, hours, office }));
   } catch (err) {
     console.error(err instanceof Error ? err.message : err);
     if (err instanceof UnreadableFile) {

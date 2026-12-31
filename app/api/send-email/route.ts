@@ -3,6 +3,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 import { db } from "@/lib/firebaseConfig";
 import { collection, addDoc, Timestamp } from "firebase/firestore";
 import { esc, isEmail, oneLine, rateLimited, sameOrigin, text } from "@/lib/email/guard";
+import { checkLead } from "@/lib/chatbot/leadCheck";
 import { newsEmail } from "@/lib/email/newsEmail";
 import { welcomeEmail } from "@/lib/email/newsItems";
 import { addSubscriber, resendReady, sendOne } from "@/lib/email/resend";
@@ -31,6 +32,11 @@ export async function POST(request: NextRequest) {
     const sendTo = rawEmail.trim();                             // plain address for the mail "to" field
     const email = esc(sendTo);
     const d = body.data ?? {};
+    // Chatbot "Leave your details": a filled hidden box means a bot (accepted, never sent); filler names,
+    // throwaway inboxes and phone numbers that do not fit their country code are refused
+    if (text(d.website, 50)) return NextResponse.json({ success: true });
+    if (d.howHeard === "Website chatbot" && checkLead(text(d.name, 100), sendTo, text(d.phone, 40)).problem)
+      return NextResponse.json({ error: "Please check your details" }, { status: 400 });
     const data: ConsultationData = {
       name: esc(text(d.name, 100)),
       company: esc(text(d.company, 150)),

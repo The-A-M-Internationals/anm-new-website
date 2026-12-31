@@ -1,24 +1,26 @@
 import Anthropic from "@anthropic-ai/sdk";
 import mammoth from "mammoth";
 import { PLAN_TOOL, matches } from "./plan";
-import { COMPANY_FACTS } from "./companyFacts";
+import { companyFacts, type SiteFacts } from "./companyFacts";
 
 export type ChatFile = { name?: string; type: string; data: string };
 export type ChatTurn = { role: "user" | "assistant"; content: string; file?: ChatFile };
 
 const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
-const CONTACT = {
+/** The team contact given to visitors; the route passes the admin portal's values when it has them */
+export type TeamContact = SiteFacts & { email: string; phone: string };
+const CONTACT: TeamContact = {
   email: process.env.CONTACT_EMAIL || "am@theaminternationals.com",
   phone: process.env.CONTACT_PHONE || "+971 56 478 3478",
 };
 const DOMAINS = (process.env.SEARCH_DOMAINS || "oracle.com,onestream.com,anaplan.com,sap.com,workday.com")
   .split(",").map((d) => d.trim()).filter(Boolean);
 
-const SYSTEM = `You are "AI", the virtual assistant on the A&M Internationals website.
+const system = (c: TeamContact) => `You are "Laura", the virtual assistant on the A&M Internationals website.
 Speak as part of the company ("we", "our").
 
 ABOUT US (the only facts you have about the company):
-${COMPANY_FACTS}
+${companyFacts(c)}
 
 Answer questions about the company, its services, team, hours, pricing and how to reach us from the facts above, using only
 these facts. Give the answer directly: when asked what we offer, list our own services, not Oracle's product catalogue, and do
@@ -55,12 +57,25 @@ WHEN TO MENTION THE TEAM: answer the question asked, then stop. Do not end repli
 the team, book a consultation or ask for the brochure. Suggest the team only when you cannot answer or confirm something,
 or when the visitor asks about pricing, timelines, a proposal, the brochure or how to get in touch. In those cases say it
 once, naturally. Do not repeat it in later replies unless they ask again or you again cannot answer.
-Team contact, for those cases only: ${CONTACT.email}, ${CONTACT.phone}
+Team contact, for those cases only: ${c.email}, ${c.phone}
+
+WHAT THE CHAT EXPLAINS AND WHAT OUR TEAM DELIVERS: we are a consulting firm. The chat explains; our consultants do the work.
+- General questions (what a product, feature or finance term is, how two products differ, what we offer): answer them
+  plainly and fully, as above.
+- Work on the visitor's own company or system: how exactly to design, build, configure, fix or migrate their application;
+  step by step set-up for them; writing rules, scripts, formulas or code; choosing their dimensions, hierarchies or
+  architecture; working out why their process or system fails. Do not do this work in the chat. Reply in two to four short
+  sentences: first show we understand by saying in general terms what the task involves or what usually matters in it,
+  with no step list, no code, no menu paths and no detailed design. Then say our consultants would look at their set-up and
+  take it forward, and give the team contact once, for example: "Our consultants can look at your set-up and take this
+  forward with you. You can reach our team at (email) or (phone)."
+- Do not ask the visitor for more details in these replies unless they asked how we can help with their data or business
+  problem, which is the FIRST PLAN case below.
 FIRST PLAN: when a visitor describes their data or a business problem and asks how we can help:
 1. If key details are missing, first reply with at most three short questions, one per line, so the plan fits them.
    Ask only once. For a finance close, for example: currencies, trading between companies, and what takes longest.
 2. Once they answer, or if they already gave enough, call the create_plan tool. Do not write the plan as chat text.
-The plan is the first half: enough to show we know the work, with our team covering the rest on a call. Do not include
+The plan is a basic outline, not the full plan: enough to show we know the work, with our team covering the rest on a call. Do not include
 detailed design, how much faster they could be, timelines, team, subscription or prices.
 Write in plain, simple English for a finance manager. Keep every cell and bullet short.
 Base "told_us" only on what they said or attached. Never invent facts about them, client names, case studies or results.
@@ -98,7 +113,7 @@ async function toContent({ content, file }: ChatTurn): Promise<Anthropic.Message
 }
 
 /** Sends the conversation to Claude and returns the reply, its web sources and, when one was made, the first plan. */
-export async function ask(history: ChatTurn[]) {
+export async function ask(history: ChatTurn[], contact: TeamContact = CONTACT) {
   const client = new Anthropic(); // reads ANTHROPIC_API_KEY
   let messages: Anthropic.MessageParam[];
   try {
@@ -111,7 +126,7 @@ export async function ask(history: ChatTurn[]) {
     const r = await client.messages.create({
       model: MODEL,
       max_tokens: 4000,
-      system: `${SYSTEM}\nToday is ${new Date().toISOString().slice(0, 10)}.`,
+      system: `${system(contact)}\nToday is ${new Date().toISOString().slice(0, 10)}.`,
       messages,
       tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 4, allowed_domains: DOMAINS }, PLAN_TOOL],
     });
@@ -124,8 +139,8 @@ export async function ask(history: ChatTurn[]) {
     if (!matches(call.input, PLAN_TOOL.input_schema)) throw new Error("The plan came back incomplete");
     const plan = call.input as Record<string, unknown>;
     return {
-      reply: `Thank you. I have prepared a first plan for your ${plan.topic}. It shows what we would set up, how your data would move and what we would need from you. Our team can take you through the rest on a call.`,
-      plan: { ...plan, contact: CONTACT },
+      reply: `Thank you. I have prepared a first plan for your ${plan.topic}. It is a basic outline: what we would set up, how your data would move and what we would need from you. For the full plan, please reach out to our team at ${contact.email} or ${contact.phone}.`,
+      plan: { ...plan, contact: { email: contact.email, phone: contact.phone } },
       sources: [],
     };
   }

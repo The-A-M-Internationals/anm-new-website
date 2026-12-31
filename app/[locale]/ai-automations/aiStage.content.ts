@@ -1,7 +1,7 @@
 import { t, type DeclarationContent } from "intlayer";
 
 /**
- * Words used inside the three AI Automations screens (the app, the night run, the Oracle Cloud box).
+ * Words used inside the AI Automations screen: one EPM Planning style forecast grid that the agent works on for all three services.
  * All of it is stand-in copy until the final text arrives.
  */
 const aiStageContent = {
@@ -21,55 +21,51 @@ const aiStageContent = {
             ],
             [
                 t({ en: "Your sources connect inside your own Oracle Cloud.", ar: "مصادرك تتصل داخل سحابة Oracle الخاصة بك." }),
-                t({ en: "Switch the model. Nothing else changes.", ar: "بدّل النموذج. لا شيء آخر يتغير." }),
+                t({ en: "The agent reads the whole grid for you.", ar: "الوكيل يقرأ الشبكة كاملة من أجلك." }),
                 t({ en: "Ask a question. The answer comes back and no data leaves.", ar: "اطرح سؤالًا. تصلك الإجابة ولا تخرج أي بيانات." }),
             ],
         ],
         again: t({ en: "Play again", ar: "أعد العرض" }),
-        build: {
-            sub: t({ en: "Planning app", ar: "تطبيق التخطيط" }),
-            status: [t({ en: "Ready", ar: "جاهز" }), t({ en: "Building", ar: "جارٍ البناء" }), t({ en: "Done", ar: "تم" })],
-            dimsLabel: t({ en: "Dimensions", ar: "الأبعاد" }),
-            dims: [t({ en: "Account", ar: "الحساب" }), t({ en: "Entity", ar: "الكيان" }), t({ en: "Period", ar: "الفترة" }), t({ en: "Scenario", ar: "السيناريو" }), t({ en: "Version", ar: "الإصدار" })],
-            added: t({ en: "Cost Centre", ar: "مركز التكلفة" }),
-            fresh: t({ en: "new", ar: "جديد" }),
+        // words inside the EPM Planning style screen
+        epm: {
+            app: t({ en: "EPM Planning:", ar: "EPM Planning:" }),
+            admin: t({ en: "Administrator", ar: "المسؤول" }),
+            tabs: [t({ en: "Rolling Forecast", ar: "التوقعات المتجددة" }), t({ en: "Dimensions", ar: "الأبعاد" }), t({ en: "Rules", ar: "القواعد" }), t({ en: "Jobs", ar: "المهام" }), t({ en: "Approvals", ar: "الموافقات" })],
+            title: t({ en: "Rolling Forecast", ar: "التوقعات المتجددة" }),
+            env: [t({ en: "Test environment", ar: "بيئة الاختبار" }), t({ en: "Night run", ar: "التشغيل الليلي" }), t({ en: "Inside your Oracle Cloud", ar: "داخل سحابة Oracle الخاصة بك" })],
+            placeholder: t({ en: "Ask the agent", ar: "اسأل الوكيل" }),
+            commands: [t({ en: "Add a Cost Centre dimension", ar: "أضف بُعد مركز التكلفة" }), t({ en: "Run the night close", ar: "شغّل الإقفال الليلي" }), t({ en: "Why is opex over plan this quarter?", ar: "لماذا تجاوزت المصروفات التشغيلية الخطة هذا الربع؟" })],
+            nightCmd: t({ en: "Night close, scheduled every night", ar: "الإقفال الليلي، مجدول كل ليلة" }),
+            pov: [t({ en: "Entity", ar: "الكيان" }), t({ en: "Currency", ar: "العملة" }), t({ en: "Scenario", ar: "السيناريو" })],
+            povVals: [t({ en: "USD, thousands", ar: "دولار، بالآلاف" }), t({ en: "Forecast FY26", ar: "توقعات FY26" })],
+            ents: [t({ en: "UAE", ar: "الإمارات" }), t({ en: "Saudi Arabia", ar: "السعودية" }), t({ en: "Qatar", ar: "قطر" }), t({ en: "Egypt", ar: "مصر" }), t({ en: "Group", ar: "المجموعة" })],
+            account: t({ en: "Account", ar: "الحساب" }),
+            months: [t({ en: "Apr", ar: "أبريل" }), t({ en: "May", ar: "مايو" }), t({ en: "Jun", ar: "يونيو" }), t({ en: "Jul", ar: "يوليو" }), t({ en: "Aug", ar: "أغسطس" }), t({ en: "Sep", ar: "سبتمبر" })],
+            toPlan: t({ en: "To plan", ar: "مقابل الخطة" }),
+            rows: [t({ en: "Revenue", ar: "الإيرادات" }), t({ en: "Cost of Sales", ar: "تكلفة المبيعات" }), t({ en: "Gross Profit", ar: "إجمالي الربح" }), t({ en: "Salaries", ar: "الرواتب" }), t({ en: "Finance", ar: "المالية" }), t({ en: "Operations", ar: "العمليات" }), t({ en: "Sales", ar: "المبيعات" }), t({ en: "Travel", ar: "السفر" }), t({ en: "Marketing", ar: "التسويق" }), t({ en: "Total Opex", ar: "إجمالي المصروفات التشغيلية" }), t({ en: "Operating Profit", ar: "الربح التشغيلي" })],
+            approve: t({ en: "Approve", ar: "موافقة" }),
+            // the agent strip: a short label, then the line under it
+            tags: [t({ en: "Agent", ar: "الوكيل" }), t({ en: "Build plan", ar: "خطة البناء" }), t({ en: "Building", ar: "جارٍ البناء" }), t({ en: "Done", ar: "تم" }), t({ en: "Night run", ar: "التشغيل الليلي" }), t({ en: "Good morning", ar: "صباح الخير" }), t({ en: "Connected", ar: "متصل" }), t({ en: "Reading", ar: "جارٍ القراءة" }), t({ en: "Answer", ar: "الإجابة" })],
+            ready: t({ en: "Ready.", ar: "جاهز." }),
+            plan: t({ en: "1 new dimension: Cost Centre · 214 members from the HR list · 6 forms and 12 rules updated", ar: "بُعد جديد واحد: مركز التكلفة · 214 عضوًا من قائمة الموارد البشرية · تحديث 6 نماذج و12 قاعدة" }),
+            building: t({ en: "Adding Cost Centre under Salaries and rebuilding the forms.", ar: "إضافة مركز التكلفة تحت الرواتب وإعادة بناء النماذج." }),
+            built: t({ en: "Checked against the plan. Every change is recorded.", ar: "تم التحقق مقابل الخطة. كل تغيير مسجَّل." }),
+            started: t({ en: "Started at 01:00. Nobody is logged in.", ar: "بدأ عند 01:00. لا أحد مسجّل الدخول." }),
+            loaded: t({ en: "records loaded", ar: "سجل تم تحميله" }),
+            consolidated: t({ en: "records consolidated", ar: "سجل تم توحيده" }),
+            morning: t({ en: "The close report was sent to the finance team at 06:30.", ar: "أُرسل تقرير الإقفال إلى فريق المالية عند 06:30." }),
+            connected: t({ en: "General Ledger, Payables and Forecast are connected inside your Oracle Cloud.", ar: "دفتر الأستاذ العام والحسابات الدائنة والتوقعات متصلة داخل سحابة Oracle الخاصة بك." }),
+            reading: t({ en: "Reading every account and month against the plan.", ar: "قراءة كل حساب وكل شهر مقابل الخطة." }),
+            answer: t({ en: "August is the month that broke plan. Open the August lines to see which accounts.", ar: "أغسطس هو الشهر الذي تجاوز الخطة. افتح بنود أغسطس لمعرفة الحسابات." }),
+            // the small result pills at the end of the strip
+            members: t({ en: "Members", ar: "الأعضاء" }),
+            of: t({ en: "of", ar: "من" }),
             forms: t({ en: "Forms", ar: "النماذج" }),
             rules: t({ en: "Rules", ar: "القواعد" }),
-            ask: t({ en: "Add a Cost Centre dimension to the Planning app", ar: "أضف بُعد مركز التكلفة إلى تطبيق التخطيط" }),
-            building: t({ en: "Building Cost Centre", ar: "بناء مركز التكلفة" }),
-            members: t({ en: "members", ar: "عضو" }),
-            // a leading dash marks a member that sits under the one before it
-            list: [
-                t({ en: "Operations", ar: "العمليات" }), t({ en: "-Dubai", ar: "-دبي" }), t({ en: "-Riyadh", ar: "-الرياض" }), t({ en: "-Doha", ar: "-الدوحة" }),
-                t({ en: "Finance", ar: "المالية" }), t({ en: "-Treasury", ar: "-الخزينة" }), t({ en: "-Reporting", ar: "-التقارير" }),
-                t({ en: "Sales", ar: "المبيعات" }), t({ en: "-Gulf", ar: "-الخليج" }), t({ en: "-Levant", ar: "-بلاد الشام" }),
-            ],
-            chips: [t({ en: "Forms updated", ar: "تم تحديث النماذج" }), t({ en: "Rules validated", ar: "تم التحقق من القواعد" }), t({ en: "No errors", ar: "لا أخطاء" })],
-        },
-        night: {
-            sub: t({ en: "Night run", ar: "التشغيل الليلي" }),
-            status: [t({ en: "Scheduled", ar: "مجدول" }), t({ en: "Running", ar: "قيد التشغيل" }), t({ en: "Done", ar: "تم" })],
-            cols: [t({ en: "Entity", ar: "الكيان" }), t({ en: "Data load", ar: "تحميل البيانات" }), t({ en: "Records", ar: "السجلات" }), t({ en: "Status", ar: "الحالة" })],
-            ents: [t({ en: "UAE", ar: "الإمارات" }), t({ en: "Saudi Arabia", ar: "السعودية" }), t({ en: "Qatar", ar: "قطر" }), t({ en: "Egypt", ar: "مصر" }), t({ en: "Group", ar: "المجموعة" })],
-            // queued, loading, loaded, consolidating, consolidated
-            states: [t({ en: "Queued", ar: "في الانتظار" }), t({ en: "Loading", ar: "جارٍ التحميل" }), t({ en: "Loaded", ar: "تم التحميل" }), t({ en: "Consolidating", ar: "جارٍ التوحيد" }), t({ en: "Consolidated", ar: "تم التوحيد" })],
             tests: t({ en: "Tests", ar: "الاختبارات" }),
-            passed: t({ en: "passed", ar: "ناجح" }),
-            sent: t({ en: "Report sent to finance", ar: "أُرسل التقرير إلى المالية" }),
-        },
-        cloud: {
-            sub: t({ en: "OCI Generative AI", ar: "OCI Generative AI" }),
-            status: [t({ en: "Ready", ar: "جاهز" }), t({ en: "Thinking", ar: "يفكّر" }), t({ en: "Answered", ar: "تمت الإجابة" })],
-            label: t({ en: "Your Oracle Cloud", ar: "سحابة Oracle الخاصة بك" }),
-            data: [t({ en: "General Ledger", ar: "دفتر الأستاذ العام" }), t({ en: "Payables", ar: "الحسابات الدائنة" }), t({ en: "Forecast", ar: "التوقعات" })],
-            connected: t({ en: "Connected", ar: "متصل" }),
-            model: t({ en: "Model", ar: "النموذج" }),
-            models: [t({ en: "Model A", ar: "النموذج أ" }), t({ en: "Model B", ar: "النموذج ب" }), t({ en: "Your own", ar: "نموذجك" })],
-            ask: t({ en: "Why is opex over plan this quarter?", ar: "لماذا تجاوزت المصروفات التشغيلية الخطة هذا الربع؟" }),
-            answer: t({ en: "August is the month that broke plan. Open the August lines to see which accounts.", ar: "أغسطس هو الشهر الذي تجاوز الخطة. افتح بنود أغسطس لمعرفة الحسابات." }),
-            chart: t({ en: "Opex, plan and actual", ar: "المصروفات التشغيلية: الخطة والفعلي" }),
-            months: [t({ en: "Apr", ar: "أبريل" }), t({ en: "May", ar: "مايو" }), t({ en: "Jun", ar: "يونيو" }), t({ en: "Jul", ar: "يوليو" }), t({ en: "Aug", ar: "أغسطس" }), t({ en: "Sep", ar: "سبتمبر" })],
-            none: t({ en: "records sent outside Oracle", ar: "سجل أُرسل خارج Oracle" }),
+            beforeLogin: t({ en: "Ready before the team logs in", ar: "جاهز قبل دخول الفريق" }),
+            sources: t({ en: "3 sources connected", ar: "3 مصادر متصلة" }),
+            none: t({ en: "0 records sent outside Oracle", ar: "0 سجل أُرسل خارج Oracle" }),
         },
     },
 } satisfies DeclarationContent;

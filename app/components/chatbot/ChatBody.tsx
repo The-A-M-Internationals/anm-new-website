@@ -5,15 +5,8 @@ import Image from "next/image";
 import { downloadDocx, downloadPdf, preloadDocumentTools } from "@/lib/chatbot/planDocument";
 import type { Chat } from "./useChat";
 import ChatSetupNotice from "./ChatSetupNotice";
-
-const SUGGESTIONS = [
-  "Tell me about your company",
-  "What services do you offer?",
-  "Explore our solutions",
-  "Any general questions?",
-  "I have data, how can you help?",
-];
-const GREETING = "Hello! 👋\nWelcome to A&M Internationals. I'm AI, your virtual assistant.\nHow can I help you today?";
+import ChatExtras from "./ChatExtras";
+import type { ChatWords } from "./chatWords";
 
 /** The round picture of the assistant, used on the corner button, the panel header and each reply. */
 export function Avatar({ kind }: { kind: "ring" | "lg" | "sm" }) {
@@ -33,8 +26,10 @@ function Bot({ children }: { children: ReactNode }) {
   );
 }
 
-/** The scrolling part of the panel: greeting, starter questions, the conversation, sources and plan downloads. */
-export default function ChatBody({ chat, setup = false }: { chat: Chat; setup?: boolean }) {
+type Props = { chat: Chat; w: ChatWords; locale: string; setup?: boolean };
+
+/** The scrolling part of the panel: greeting, starter questions, the conversation, sources, plan downloads and reply buttons. */
+export default function ChatBody({ chat, w, locale, setup = false }: Props) {
   const end = useRef<HTMLDivElement>(null);
   const { messages, loading } = chat;
 
@@ -45,11 +40,11 @@ export default function ChatBody({ chat, setup = false }: { chat: Chat; setup?: 
   return (
     <div className="cb-body" aria-live="polite">
       {setup && <ChatSetupNotice />}
-      <Bot>{GREETING}</Bot>
+      <Bot>{w.greeting}</Bot>
       {messages.length === 0 && (
         <div className="cb-chips">
-          {SUGGESTIONS.map((q) => (
-            <button key={q} type="button" className="cb-chip" onClick={() => chat.send(q)}>{q} <span>›</span></button>
+          {w.suggestions.map((q) => (
+            <button key={q} type="button" className="cb-chip cursor-pointer" onClick={() => chat.send(q)}>{q} <span>›</span></button>
           ))}
         </div>
       )}
@@ -69,9 +64,10 @@ export default function ChatBody({ chat, setup = false }: { chat: Chat; setup?: 
                 <button type="button" className="cb-dl" onClick={() => downloadDocx(m.plan)}>⬇ Word</button>
               </div>
             )}
+            {!m.error && <ChatExtras text={m.content} question={messages[i - 1]?.content || ""} locale={locale} w={w} />}
           </Bot>
         ))}
-      {loading && <Bot>Thinking…</Bot>}
+      {loading && <Bot>{w.thinking}</Bot>}
       <div ref={end} />
     </div>
   );

@@ -2,11 +2,14 @@
 // Keep it in step with the site: when a page changes (hours, services, team), change the matching line here.
 // Leave out anything the company has not decided yet. The chatbot then says it cannot confirm and points to the team.
 
-export const COMPANY_FACTS = `
+/** Working hours and office address typed in the admin portal (Contact details) replace the built-in lines */
+export type SiteFacts = { hours?: string; office?: string };
+
+export const companyFacts = ({ hours, office }: SiteFacts = {}) => `
 COMPANY
 - Name: The A&M Internationals F.Z.C. Member of the Oracle PartnerNetwork (since Nov 2026).
 - The name: A&M stands for Anusha & Mathew, our two founders.
-- Office: Office C1-1F-SF6017, Ajman Free Zone C1 Building, Ajman Free Zone, UAE. This is our only office.
+- Office: ${office || "Office C1-1F-SF6017, Ajman Free Zone C1 Building, Ajman Free Zone, UAE"}. This is our only office.
   We have no offices in the USA or India for now.
 - Founders: Anusha Anala, Founder and CEO, 16 years of hands-on Oracle EPM experience, leads EPM delivery.
   Sijith Mathews, Founder and President, leads business development, client relationships, operations and the AI work.
@@ -23,7 +26,7 @@ COMPANY
 - Giving back: we donate 10% of our profits to children's welfare causes. CSR focus areas: education, sustainability and community.
 
 CONTACT
-- Working hours: Monday to Saturday, 9:00 AM to 6:00 PM (GST, Gulf Standard Time). Closed on Sunday.
+- Working hours: ${hours || "Monday to Saturday, 9:00 AM to 6:00 PM (GST, Gulf Standard Time). Closed on Sunday"}.
 - Response time: our team responds within one business day.
 - Ways to reach us: the Contact page form, email, WhatsApp or phone, or book a 30-minute discovery call from the Contact page.
 - Getting started: send a message or email. We set up a discovery call within one business day, then share a tailored proposal

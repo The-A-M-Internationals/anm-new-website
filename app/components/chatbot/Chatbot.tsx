@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intlayer";
+import { useContactInfo } from "../ContactInfo";
+import { saveFeedback } from "./chatFeedback";
+import { chatWords } from "./chatWords";
 import "./chatbot.css";
 import ChatBody, { Avatar } from "./ChatBody";
 import ChatComposer from "./ChatComposer";
@@ -27,7 +31,13 @@ export default function Chatbot() {
     status.then((d) => { if (alive) setReady(d?.ready !== false); }).catch(() => {});
     return () => { alive = false; };
   }, [open]);
-  const chat = useChat();
+  const { locale } = useLocale();
+  const w = chatWords(locale);
+  const contact = useContactInfo();
+  // a question that was passed on to the team goes on the list the team reads in the admin portal
+  const chat = useChat((question, reply) => {
+    if (reply.includes(contact.email) || reply.includes(contact.phone)) saveFeedback("team", question, reply);
+  });
   const voice = useVoice({ onSend: chat.send, onKeep: (text) => chat.setInput(text.slice(0, 2000)) });
 
   // Closing always releases the microphone; the ✕ button also clears the conversation
@@ -42,7 +52,7 @@ export default function Chatbot() {
       <button type="button" className="cb-launcher" onClick={() => setOpen(true)} aria-label="Open chat">
         <span className="cb-tip" key={page}>
           <span className="cb-tip-dots" aria-hidden="true"><i /><i /><i /></span>
-          <span className="cb-tip-text">Need a hand? Let&apos;s talk!</span>
+          <span className="cb-tip-text">{w.tip}</span>
         </span>
         <span className="cb-orb"><Avatar kind="ring" /></span>
       </button>
@@ -50,18 +60,18 @@ export default function Chatbot() {
   }
 
   return (
-    <section className="cb-panel" role="dialog" aria-label="AI assistant" data-lenis-prevent>
+    <section className="cb-panel" role="dialog" aria-label={w.name} data-lenis-prevent>
       <header className="cb-header">
         <Avatar kind="lg" />
         <div className="cb-title">
-          <strong>AI <span>✦</span></strong>
-          <small>Your AI Assistant</small>
+          <strong>{w.name} <span>✦</span></strong>
+          <small>{w.role}</small>
         </div>
         <button type="button" onClick={() => close(false)} aria-label="Minimize chat">−</button>
         <button type="button" onClick={() => close(true)} disabled={chat.loading} aria-label="Close and clear chat">✕</button>
       </header>
-      <ChatBody chat={chat} setup={!ready} />
-      <ChatComposer chat={chat} voice={voice} />
+      <ChatBody chat={chat} w={w} locale={locale} setup={!ready} />
+      <ChatComposer chat={chat} voice={voice} placeholder={w.placeholder} />
     </section>
   );
 }
