@@ -29,7 +29,7 @@ export default function EventDoors({ docs }: { docs?: CmsDoc[] }) {
   return (
     <div id="upcoming-events" className="scroll-mt-28 mx-auto flex w-full max-w-[1700px] flex-col gap-3 px-4 sm:px-6 lg:min-h-[max(560px,78vh)] lg:flex-row lg:px-[5vw]">
       <EventDoor
-        photo="/redesign/events-upcoming.jpg"
+        photo="/redesign/events-past.jpg"
         heading={heading(content.upcoming.headingPrefix.value)}
         sub={content.upcoming.subheading.value}
         past={false}
@@ -43,7 +43,7 @@ export default function EventDoors({ docs }: { docs?: CmsDoc[] }) {
       />
       {hasPast && (
         <EventDoor
-          photo="/redesign/events-past.jpg"
+          photo="/redesign/events-upcoming.jpg"
           heading={heading(content.past.headingPrefix.value)}
           sub={content.past.subheading.value}
           past

@@ -12,7 +12,10 @@
 
 .cb-launcher { position:fixed; inset-inline-end:16px; bottom:16px; z-index:60; display:flex; flex-direction:column; align-items:flex-end; gap:12px; background:none; border:0; padding:0; }
 .cb-launcher:hover { transform:translateY(-2px); }
-.cb-tip { display:none; position:relative; background:#fff; color:var(--text); font-size:13px; font-weight:600; padding:10px 16px; border-radius:999px; box-shadow:0 6px 20px rgba(0,0,0,.18); }
+/* The bubble: white, with a gold outline and a brighter gold light that travels round it, so it still shows on white pages */
+@property --cb-a { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.cb-tip { display:none; position:relative; isolation:isolate; background:#fff; color:var(--text); font-size:13px; font-weight:600; padding:10px 17px; border-radius:999px; box-shadow:0 8px 24px rgba(5,14,48,.2); }
+.cb-tip::before { content:''; position:absolute; inset:-2px; z-index:-1; border-radius:inherit; padding:2px; background:conic-gradient(from var(--cb-a), rgba(201,161,59,.6) 0 62%, #C9A13B 78%, #8a6a14 88%, #C9A13B 94%, rgba(201,161,59,.6)); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; animation:cb-edge 3.2s linear infinite; }
 .cb-tip::after { content:''; position:absolute; inset-inline-end:38px; bottom:-6px; border:7px solid transparent; border-top-color:#fff; border-bottom:0; }
 /* Corner button entrance: the picture pops in, gold rings ripple out, then the bubble pops up "typing" before its words show */
 .cb-orb { position:relative; display:block; border-radius:50%; animation:cb-pop .7s cubic-bezier(.34,1.56,.64,1) .3s both; }
@@ -22,17 +25,10 @@
 .cb-orb .cb-avatar { transition:transform .25s cubic-bezier(.34,1.56,.64,1); }
 .cb-tip { transform-origin:calc(100% - 38px) calc(100% + 8px); animation:cb-pop .65s cubic-bezier(.34,1.56,.64,1) 1.2s both, cb-nudge 8s ease-in-out 7s infinite; }
 [dir="rtl"] .cb-tip { transform-origin:38px calc(100% + 8px); }
-.cb-tip-text { display:block; animation:cb-show .3s ease-out 2.5s both; }
-.cb-tip-dots { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:5px; animation:cb-hide .2s ease-in 2.4s both; }
-.cb-tip-dots i { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:cb-type .9s ease-in-out infinite; }
-.cb-tip-dots i:nth-child(2) { animation-delay:.15s; }
-.cb-tip-dots i:nth-child(3) { animation-delay:.3s; }
 @keyframes cb-pop { from { opacity:0; transform:scale(.2); } to { opacity:1; transform:scale(1); } }
 @keyframes cb-ripple { 0% { opacity:.75; transform:scale(1); } 70%,100% { opacity:0; transform:scale(1.6); } }
 @keyframes cb-nudge { 0%,86%,100% { transform:none; } 90% { transform:translateY(-8px) rotate(-2deg); } 94% { transform:none; } 97% { transform:translateY(-3px); } }
-@keyframes cb-show { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
-@keyframes cb-hide { to { opacity:0; visibility:hidden; } }
-@keyframes cb-type { 0%,60%,100% { transform:none; opacity:.45; } 30% { transform:translateY(-4px); opacity:1; } }
+@keyframes cb-edge { to { --cb-a:360deg; } }
 
 .cb-panel { position:fixed; inset-inline-end:16px; bottom:16px; z-index:61; width:380px; max-width:calc(100vw - 32px); height:580px; max-height:calc(100dvh - 72px); display:flex; flex-direction:column; background:#fff; color:var(--text); border-radius:18px; box-shadow:0 18px 50px rgba(0,0,0,.3); }
 @media (min-width:640px) {
@@ -78,8 +74,7 @@
 .cb-stop { background:#e5484d; font-size:14px; }
 @keyframes cb-pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.35; transform:scale(.7); } }
 @media (prefers-reduced-motion:reduce) {
-  .cb-dot, .cb-orb, .cb-orb::before, .cb-orb::after, .cb-tip, .cb-tip-text { animation:none; }
-  .cb-tip-dots { display:none; }
+  .cb-dot, .cb-orb, .cb-orb::before, .cb-orb::after, .cb-tip, .cb-tip::before { animation:none; }
   .cb-launcher:hover, .cb-launcher:hover .cb-orb .cb-avatar { transform:none; }
 }
 .cb-dls { display:flex; gap:8px; margin-top:10px; }

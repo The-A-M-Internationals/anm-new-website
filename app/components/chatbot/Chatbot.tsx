@@ -50,10 +50,7 @@ export default function Chatbot() {
   if (!open) {
     return (
       <button type="button" className="cb-launcher" onClick={() => setOpen(true)} aria-label="Open chat">
-        <span className="cb-tip" key={page}>
-          <span className="cb-tip-dots" aria-hidden="true"><i /><i /><i /></span>
-          <span className="cb-tip-text">{w.tip}</span>
-        </span>
+        <span className="cb-tip" key={page}>{w.tip}</span>
         <span className="cb-orb"><Avatar kind="ring" /></span>
       </button>
     );
