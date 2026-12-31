@@ -4,8 +4,8 @@ export const navbarModalContent = {
   key: "navbarModal",
   content: {
     masterclassTitle: t({
-      en: "Meet us at GITEX Global 2026 — Dubai, 8–11 Dec",
-      ar: "التقِ بنا في جيتكس جلوبال 2026 — دبي، 8–11 ديسمبر",
+      en: "Talk to our Oracle EPM team",
+      ar: "تحدث مع فريق Oracle EPM لدينا",
     }),
     masterclassDateMain: t({
       en: "15 – 18",

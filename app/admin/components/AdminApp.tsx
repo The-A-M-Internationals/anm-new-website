@@ -6,6 +6,10 @@ import { useAdmin } from "./useAdmin";
 import LoginForm from "./LoginForm";
 import CollectionEditor from "./CollectionEditor";
 import SingleEditor from "./SingleEditor";
+import ChatFeedbackList from "./ChatFeedbackList";
+
+// One extra tab that is a read-only list, not an editor
+const FEEDBACK = "chatFeedback";
 
 /** Admin portal: sign-in gate, then one tab per editable part of the site */
 export default function AdminApp() {
@@ -44,7 +48,7 @@ export default function AdminApp() {
           </div>
         </div>
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 sm:px-6" role="tablist">
-          {SCHEMAS.map((s) => (
+          {[...SCHEMAS.map((s) => ({ id: s.id, title: s.title })), { id: FEEDBACK, title: "Chatbot feedback" }].map((s) => (
             <button
               key={s.id}
               role="tab"
@@ -58,7 +62,7 @@ export default function AdminApp() {
         </nav>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {schema.single
+        {tab === FEEDBACK ? <ChatFeedbackList /> : schema.single
           ? <SingleEditor key={schema.id} schema={schema} user={state.user} />
           : <CollectionEditor key={schema.id} schema={schema} user={state.user} />}
       </main>

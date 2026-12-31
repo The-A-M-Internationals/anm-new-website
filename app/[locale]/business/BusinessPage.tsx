@@ -7,10 +7,11 @@ import EmpoweringSection from "./components/EmpoweringSection";
 import JourneyTimeline from "./components/JourneyTimeline";
 import LeadershipTeam from "./components/LeadershipTeam";
 import type { CmsDoc } from "@/lib/cms/shared";
+import type { JourneyRow } from "@/lib/cms/siteContent";
 import { getLocalizedPath } from "@/lib/getLocalizedPath";
 import type { AppLocale } from "@/types/locale";
 
-export default function BusinessPage({ founders, team }: { founders?: CmsDoc[]; team?: CmsDoc[] }) {
+export default function BusinessPage({ founders, team, journey }: { founders?: CmsDoc[]; team?: CmsDoc[]; journey?: JourneyRow[] }) {
     const content = useIntlayer("businessPage");
     const { locale } = useLocale();
 
@@ -42,7 +43,7 @@ export default function BusinessPage({ founders, team }: { founders?: CmsDoc[]; 
                 />
             </section>
             <section className="snap-section"><EmpoweringSection /></section>
-            <section className="snap-section"><JourneyTimeline /></section>
+            <section className="snap-section"><JourneyTimeline rows={journey} /></section>
             <LeadershipTeam founders={founders} team={team} />
             <section className="snap-section"><Innovation /></section>
         </div>

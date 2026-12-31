@@ -60,6 +60,16 @@ service cloud.firestore {
         && emailId == request.resource.data.email.lower() && request.resource.data.subscribedAt is timestamp;
     }
 
+    // ---- Chatbot feedback: a rating of an answer, or a question that was passed on to the team.
+    //      Visitors can only add one; admins read them in the portal (Chatbot feedback tab) and may delete them.
+    match /chatFeedback/{id} {
+      allow create: if only(['kind','question','answer','page','createdAt'])
+        && request.resource.data.kind in ['up','down','team']
+        && str(request.resource.data.question, 2000) && str(request.resource.data.answer, 4000)
+        && optStr('page', 200) && request.resource.data.createdAt is timestamp;
+      allow read, delete: if isAdmin();
+    }
+
     // ---- Email queue used by the site's email route (Trigger Email extension) ----
     // One recipient, subject + html only. NOTE: still writable by anyone until the email route
     // uses a server (Admin SDK) key — see the hand-over notes.

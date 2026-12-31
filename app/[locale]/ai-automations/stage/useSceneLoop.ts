@@ -7,7 +7,7 @@ import { night } from "./timelines/night";
 const SCENES = [build, night, cloud];
 
 /**
- * Plays the picture of the service in focus: its story runs, rests, and runs again for as long as that
+ * Plays the service in focus on the one screen: its story runs, rests, and runs again for as long as that
  * service stays in focus and the panel is on screen. `step` is where the story is (0 to 2, then 3 when
  * it has finished) and drives the caption and the step marks.
  * With reduced motion the picture is simply shown finished.
@@ -18,7 +18,7 @@ export function useSceneLoop(panel: RefObject<HTMLElement | null>, active: numbe
 
     useEffect(() => {
         const el = panel.current;
-        const root = el?.querySelectorAll("[data-scene]")[active];
+        const root = el?.querySelector<HTMLElement>("[data-screen]");
         if (!el || !root) return;
         const mm = gsap.matchMedia();
         mm.add({ move: "(prefers-reduced-motion: no-preference)", still: "(prefers-reduced-motion: reduce)" }, (ctx) => {

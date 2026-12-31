@@ -7,6 +7,17 @@ import { db } from "@/lib/admin/firebase";
 import type { CollectionSchema } from "@/lib/admin/schemas";
 import ItemForm from "./ItemForm";
 
+/** Saved values, with any box that was never filled showing the value the site uses now */
+function withInitial(schema: CollectionSchema, data: DocumentData | null): DocumentData {
+  const out: DocumentData = { ...(data ?? {}) };
+  for (const f of schema.fields) {
+    const v = out[f.key];
+    const unset = v === undefined || v === null || v === "" || (f.type === "lines" && Array.isArray(v) && v.length === 0);
+    if (f.initial !== undefined && unset) out[f.key] = f.initial;
+  }
+  return out;
+}
+
 /** One fixed set of details (siteContent/{id}), e.g. home counters or contact details */
 export default function SingleEditor({ schema, user }: { schema: CollectionSchema; user: User }) {
   const [data, setData] = useState<DocumentData | null | undefined>(undefined);
@@ -25,7 +36,7 @@ export default function SingleEditor({ schema, user }: { schema: CollectionSchem
       {data === undefined && !error && <p className="text-sm text-slate-500">Loading…</p>}
       {/* Remount once loaded so the form starts from the saved values */}
       {data !== undefined && (
-        <ItemForm key={data ? "loaded" : "empty"} schema={schema} id={schema.single!} data={data ?? undefined} user={user} onSaved={() => {}} onDeleted={() => {}} />
+        <ItemForm key={data ? "loaded" : "empty"} schema={schema} id={schema.single!} data={withInitial(schema, data)} user={user} onSaved={() => {}} onDeleted={() => {}} />
       )}
     </section>
   );

@@ -57,7 +57,7 @@ const featuresAgentContent = {
       current: t({ en: "Current", ar: "الحالية" }),
       stages: [
         { title: t({ en: "Research and prototype", ar: "البحث والنموذج الأولي" }), when: t({ en: "Oct–Nov 2026", ar: "أكتوبر–نوفمبر 2026" }), text: t({ en: "Designing the agent and testing it on real Oracle EPM build tasks.", ar: "تصميم الوكيل واختباره على مهام بناء حقيقية في Oracle EPM." }) },
-        { title: t({ en: "First preview", ar: "العرض الأول" }), when: t({ en: "Dec 2026", ar: "ديسمبر 2026" }), text: t({ en: "Preview at GITEX Global 2026, Dubai.", ar: "عرض أولي في GITEX Global 2026، دبي." }) },
+        { title: t({ en: "First preview", ar: "العرض الأول" }), when: t({ en: "Coming soon", ar: "قريبًا" }), text: t({ en: "A first look for people who join early access.", ar: "نظرة أولى لمن ينضمون إلى الوصول المبكر." }) },
         { title: t({ en: "Early access", ar: "الوصول المبكر" }), when: t({ en: "Next", ar: "التالي" }), text: t({ en: "Pilots with a small group of early-access users and partners.", ar: "تجارب مع مجموعة صغيرة من مستخدمي الوصول المبكر والشركاء." }) },
         { title: t({ en: "Wider release", ar: "الإصدار الأوسع" }), when: t({ en: "Later", ar: "لاحقًا" }), text: t({ en: "Opening up to more teams, with more EPM modules.", ar: "الانفتاح على فرق أكثر، مع وحدات EPM إضافية." }) },
       ],
@@ -73,7 +73,7 @@ const featuresAgentContent = {
     faq: {
       title: t({ en: "Questions about the EPM Build Agent", ar: "أسئلة حول وكيل بناء EPM" }),
       items: [
-        { q: t({ en: "Is the EPM Build Agent available now?", ar: "هل وكيل بناء EPM متاح الآن؟" }), a: t({ en: "Not yet. It’s in development, with a first preview at GITEX Global 2026. Join early access to be among the first to try it.", ar: "ليس بعد. هو قيد التطوير، مع عرض أول في GITEX Global 2026. انضم إلى الوصول المبكر لتكون من أوائل من يجرّبه." }) },
+        { q: t({ en: "Is the EPM Build Agent available now?", ar: "هل وكيل بناء EPM متاح الآن؟" }), a: t({ en: "Not yet. It’s in development. Join early access to be among the first to try it.", ar: "ليس بعد. هو قيد التطوير. انضم إلى الوصول المبكر لتكون من أوائل من يجرّبه." }) },
         { q: t({ en: "Will it replace EPM consultants?", ar: "هل سيحل محل مستشاري EPM؟" }), a: t({ en: "No. It takes on repetitive build work, so consultants can spend more time on design, business understanding and client conversations. A person reviews and approves everything it builds.", ar: "لا. يتولى أعمال البناء المتكررة، ليقضي المستشارون وقتًا أطول في التصميم وفهم الأعمال والحوار مع العملاء. يراجع شخص كل ما يبنيه ويوافق عليه." }) },
         { q: t({ en: "Where does my data go?", ar: "أين تذهب بياناتي؟" }), a: t({ en: "The agent runs on Oracle Cloud Infrastructure with OCI Generative AI, so your data stays on Oracle.", ar: "يعمل الوكيل على Oracle Cloud Infrastructure مع OCI Generative AI، فتبقى بياناتك على Oracle." }) },
         { q: t({ en: "Which Oracle EPM modules will it support?", ar: "ما وحدات Oracle EPM التي سيدعمها؟" }), a: t({ en: "We’re starting with Oracle EPM Planning, then Financial Consolidation and Close. More modules will follow based on early-access feedback.", ar: "نبدأ بـ Oracle EPM Planning، ثم Financial Consolidation and Close. وستتبعها وحدات أخرى بناءً على ملاحظات الوصول المبكر." }) },

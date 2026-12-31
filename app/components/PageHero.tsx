@@ -9,6 +9,7 @@ import { useLocale } from "next-intlayer";
 import { handleHashLink } from '@/lib/handleHashLink'
 import HeroRevealText from './HeroRevealText'
 import { useHeroTextReveal } from './useHeroTextReveal'
+import { useHeroImage } from './HeroImages'
 
 interface PageHeroProps {
    badge?: string
@@ -40,9 +41,11 @@ const PageHero: React.FC<PageHeroProps> = ({
    const { locale } = useLocale();
    const router = useRouter();
    const heroCommon = { alt: 'Hero', fill: true, sizes: '100vw', loading: 'eager' as const, fetchPriority: 'high' as const };
-   const { props: { srcSet: d } } = getImageProps({ ...heroCommon, src: image });
-   const { props: { srcSet: t } } = getImageProps({ ...heroCommon, src: image3 });
-   const { props: mobileImg } = getImageProps({ ...heroCommon, src: image2 });
+   // A banner uploaded in the admin portal (Page banners) replaces the built-in one on every screen size
+   const uploaded = useHeroImage();
+   const { props: { srcSet: d } } = getImageProps({ ...heroCommon, src: uploaded || image });
+   const { props: { srcSet: t } } = getImageProps({ ...heroCommon, src: uploaded || image3 });
+   const { props: mobileImg } = getImageProps({ ...heroCommon, src: uploaded || image2 });
    const desktopSrc = { srcSet: d }, tabletSrc = { srcSet: t };
    const textRef = useRef<HTMLDivElement>(null);
    useHeroTextReveal(textRef);   // title lines rise out of a mask on load
@@ -63,7 +66,7 @@ const PageHero: React.FC<PageHeroProps> = ({
                <source media="(min-width: 1024px)" srcSet={desktopSrc.srcSet} sizes="100vw" />
                <source media="(min-width: 640px)" srcSet={tabletSrc.srcSet} sizes="100vw" />
                {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-               <img {...mobileImg} className="absolute inset-0 h-full w-full object-fill max-sm:brightness-[0.58] sm:object-contain lg:object-fill" />
+               <img {...mobileImg} className={`absolute inset-0 h-full w-full max-sm:brightness-[0.58] ${uploaded ? "object-cover rounded-[28px] brightness-[0.72]" : "object-fill sm:object-contain lg:object-fill"}`} />
             </picture>
 
             {/* Text */}

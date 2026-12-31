@@ -5,7 +5,11 @@ type Leaf = { value: string };
 export type StageDict = {
     again: Leaf;
     says: Leaf[][];
-    build: { sub: Leaf; status: Leaf[]; dimsLabel: Leaf; dims: Leaf[]; added: Leaf; fresh: Leaf; forms: Leaf; rules: Leaf; ask: Leaf; building: Leaf; members: Leaf; list: Leaf[]; chips: Leaf[] };
-    night: { sub: Leaf; status: Leaf[]; cols: Leaf[]; ents: Leaf[]; states: Leaf[]; tests: Leaf; passed: Leaf; sent: Leaf };
-    cloud: { sub: Leaf; status: Leaf[]; label: Leaf; data: Leaf[]; connected: Leaf; model: Leaf; models: Leaf[]; ask: Leaf; answer: Leaf; chart: Leaf; months: Leaf[]; none: Leaf };
+    epm: {
+        app: Leaf; admin: Leaf; tabs: Leaf[]; title: Leaf; env: Leaf[]; placeholder: Leaf; commands: Leaf[]; nightCmd: Leaf; pov: Leaf[]; povVals: Leaf[]; ents: Leaf[];
+        account: Leaf; months: Leaf[]; toPlan: Leaf; rows: Leaf[]; approve: Leaf; tags: Leaf[];
+        ready: Leaf; plan: Leaf; building: Leaf; built: Leaf; started: Leaf; loaded: Leaf; consolidated: Leaf; morning: Leaf; connected: Leaf; reading: Leaf; answer: Leaf;
+        members: Leaf; of: Leaf; forms: Leaf; rules: Leaf; tests: Leaf; beforeLogin: Leaf; sources: Leaf; none: Leaf;
+    };
 };
+export type EpmWords = StageDict["epm"];

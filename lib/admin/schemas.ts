@@ -3,7 +3,11 @@
  * `ar` = the Arabic twin field. `alsoAr` / `alsoKey` = legacy duplicate keys some components read,
  * written with the same value so every part of the site stays in sync.
  */
-export type FieldType = "text" | "textarea" | "markdown" | "image" | "bool" | "tags" | "link" | "number";
+/**
+ * `pairs` = a list the admin can grow with "+ Add another": each row is a label (English + Arabic) and a value.
+ * `lines` = an ordered list of text lines (English + Arabic) that can be added, reordered and removed.
+ */
+export type FieldType = "text" | "textarea" | "markdown" | "image" | "bool" | "tags" | "link" | "number" | "pairs" | "lines";
 
 export type Field = {
   key: string;
@@ -15,6 +19,7 @@ export type Field = {
   required?: boolean;
   help?: string;
   folder?: string;      // image uploads: Storage folder
+  initial?: string | number | { text: string; textAr: string }[];   // value on the site now, shown in the box until a different one is saved
 };
 
 export type CollectionSchema = {
@@ -34,6 +39,8 @@ export type CollectionSchema = {
   /** Short note shown at the top of the tab */
   intro?: string;
 };
+
+import { DEFAULT_CONTACT, DEFAULT_COUNTERS, DEFAULT_JOURNEY, HERO_PAGES } from "../cms/siteContent";
 
 /** Where an item lives in Firestore */
 export const collectionOf = (s: CollectionSchema) => (s.single ? "siteContent" : s.id);
@@ -101,11 +108,11 @@ export const SCHEMAS: CollectionSchema[] = [
     title: "Home: counters",
     singular: "counters",
     nameKey: "clients",
-    intro: "The three numbers in the home page banner. Leave a box empty to keep the current number.",
+    intro: "The three numbers in the home page banner. Each box shows the number on the site now: change it and save, and the site updates within a minute.",
     fields: [
-      { key: "clients", label: "Clients (shown as 26+)", type: "number" },
-      { key: "projects", label: "Projects (shown as 40+)", type: "number" },
-      { key: "countries", label: "Countries", type: "number" },
+      { key: "clients", label: "Clients (shown with a +, e.g. 26+)", type: "number", initial: DEFAULT_COUNTERS.clients },
+      { key: "projects", label: "Projects (shown with a +, e.g. 40+)", type: "number", initial: DEFAULT_COUNTERS.projects },
+      { key: "countries", label: "Countries", type: "number", initial: DEFAULT_COUNTERS.countries },
     ],
   },
   {
@@ -136,7 +143,7 @@ export const SCHEMAS: CollectionSchema[] = [
     singular: "logo",
     nameKey: "name",
     ordered: true,
-    intro: "Logos in the moving line on the home page. While this list is empty, the site shows its built-in placeholder logos.",
+    intro: "Client logos on the home page. Every logo on the site is in this list, so each one can be changed, moved or deleted here.",
     fields: [
       { key: "name", label: "Company name", type: "text", required: true, help: "Not shown on the site. Read out by screen readers and used as the name in this list." },
       { key: "imageSrc", label: "Logo", type: "image", folder: "client-logos", required: true, help: "PNG with a transparent background works best, at least 300 px wide." },
@@ -179,14 +186,35 @@ export const SCHEMAS: CollectionSchema[] = [
     title: "Contact details",
     singular: "contact details",
     nameKey: "email",
-    intro: "Shown on the Contact page and in the footer of every page. Leave a box empty to keep the current value.",
+    intro: "Shown on the Contact page and in the footer of every page. Each box shows what is on the site now: change it and save.",
     fields: [
-      { key: "phone", label: "Phone", type: "text", help: "e.g. +971 564783478" },
-      { key: "email", label: "Email", type: "text", help: "e.g. am@theaminternationals.com" },
-      { key: "whatsapp", label: "WhatsApp number", type: "text", help: "e.g. +971 56 478 3478" },
+      { key: "phone", label: "Phone", type: "text", initial: DEFAULT_CONTACT.phone },
+      { key: "email", label: "Email", type: "text", initial: DEFAULT_CONTACT.email },
+      { key: "whatsapp", label: "WhatsApp number", type: "text", initial: DEFAULT_CONTACT.whatsapp },
+      { key: "extras", label: "More contact details", type: "pairs", help: "Anything extra, e.g. a second phone number or another email. Shown in the footer and on the Contact page." },
       { key: "hours", ar: "hoursAr", label: "Working hours", type: "text", help: "e.g. Mon–Sat, 9 AM–6 PM GST" },
       { key: "office", ar: "officeAr", label: "Office address", type: "textarea" },
-      { key: "mapLink", label: "Google Maps link", type: "link" },
+      { key: "mapLink", label: "Google Maps link", type: "link", initial: DEFAULT_CONTACT.mapLink },
     ],
+  },
+  {
+    id: "journey",
+    single: "journey",
+    title: "Our Journey",
+    singular: "Our Journey",
+    nameKey: "items",
+    intro: "The milestones on the Our Journey line (About Us page), top to bottom. Add, change, reorder or remove them, then save.",
+    fields: [
+      { key: "items", label: "Milestones", type: "lines", initial: DEFAULT_JOURNEY, help: "One or two lines each, e.g. Nov 2026 — Became an Oracle PartnerNetwork member" },
+    ],
+  },
+  {
+    id: "heroes",
+    single: "heroes",
+    title: "Page banners",
+    singular: "page banners",
+    nameKey: "business",
+    intro: "The large banner photo at the top of each page. Upload a photo to replace a page's banner; remove it to go back to the built-in one. A wide photo works best (at least 1920 × 900). The same photo is used on phones, tablets and both languages.",
+    fields: HERO_PAGES.map((p) => ({ key: p.key, label: p.label, type: "image" as const, folder: "page-banners" })),
   },
 ];

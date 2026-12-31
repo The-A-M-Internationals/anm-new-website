@@ -10,7 +10,7 @@ import type { CmsDoc } from "../cms/shared";
 export type Draft = Record<string, unknown>;
 export type Dates = { start: string; end: string };
 
-const empty = (f: Field) => (f.type === "bool" ? false : f.type === "tags" ? [] : "");
+const empty = (f: Field) => (f.type === "bool" ? false : f.type === "tags" || f.type === "pairs" || f.type === "lines" ? [] : "");
 
 /** Existing document -> editable draft (Arabic read from the main key, else the legacy one) */
 export function toDraft(schema: CollectionSchema, data: DocumentData = {}): Draft {
@@ -39,6 +39,18 @@ function toPayload(schema: CollectionSchema, draft: Draft, dates: Dates): Docume
       // Empty box = no number (the site keeps its current one)
       const n = Number(String(draft[f.key] ?? "").trim());
       p[f.key] = String(draft[f.key] ?? "").trim() === "" || !Number.isFinite(n) ? null : n;
+      continue;
+    }
+    if (f.type === "pairs") {
+      // "+ Add another" rows: text trimmed, rows without a value dropped
+      const rows = Array.isArray(draft[f.key]) ? (draft[f.key] as Record<string, unknown>[]) : [];
+      p[f.key] = rows.map((r) => ({ label: String(r.label ?? "").trim(), labelAr: String(r.labelAr ?? "").trim(), value: String(r.value ?? "").trim() })).filter((r) => r.value);
+      continue;
+    }
+    if (f.type === "lines") {
+      // ordered text lines: trimmed, rows without English text dropped
+      const rows = Array.isArray(draft[f.key]) ? (draft[f.key] as Record<string, unknown>[]) : [];
+      p[f.key] = rows.map((r) => ({ text: String(r.text ?? "").trim(), textAr: String(r.textAr ?? "").trim() })).filter((r) => r.text);
       continue;
     }
     p[f.key] = clean(draft[f.key] ?? empty(f));
@@ -78,7 +90,7 @@ export async function saveItem(schema: CollectionSchema, id: string | null, draf
 
 /**
  * Ordered lists keep clean positions 1, 2, 3…: the saved item takes the place it asked for, and the
- * item that had that number (and everything after it) moves down one. No number = last.
+ * item that had that number shifts one place to make room. No number = last.
  */
 async function renumber(name: string, seed: CmsDoc[], savedId: string, wanted: unknown) {
   const snap = await getDocs(collection(db, name));
@@ -88,8 +100,9 @@ async function renumber(name: string, seed: CmsDoc[], savedId: string, wanted: u
   if (!me) return;
   const rest = all.filter((d) => d.id !== savedId).sort((a, b) => rank(a) - rank(b));
   const n = Number(wanted);
-  const at = Number.isFinite(n) && n > 0 ? rest.findIndex((d) => rank(d) >= n) : -1;
-  rest.splice(at < 0 ? rest.length : at, 0, me);
+  // Slot n-1 among the others = exactly position n, whether the item moved up or down the list
+  const at = Number.isFinite(n) && n > 0 ? Math.min(Math.floor(n) - 1, rest.length) : rest.length;
+  rest.splice(at, 0, me);
   await Promise.all(rest.map((d, i) => (d.data.order === i + 1 ? null : setDoc(doc(db, name, d.id), { ...d.data, order: i + 1 }, { merge: true }))));
 }
 

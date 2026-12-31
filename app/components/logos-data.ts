@@ -17,6 +17,7 @@ export function toLogos(docs: { id: string; data: Record<string, unknown> }[]): 
   return docs.flatMap((d) => {
     const logo = typeof d.data.imageSrc === "string" ? d.data.imageSrc.trim() : "";
     const name = typeof d.data.name === "string" ? d.data.name.trim() : "";
-    return /^https:\/\//.test(logo) ? [{ id: d.id, name: name || "Client logo", logo }] : [];
+    // an uploaded logo (https://…) or one that ships with the site (/tbc-logo.png)
+    return /^(https:\/\/|\/)/.test(logo) ? [{ id: d.id, name: name || "Client logo", logo }] : [];
   });
 }

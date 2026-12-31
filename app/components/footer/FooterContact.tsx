@@ -3,7 +3,7 @@
 import { useIntlayer, useLocale } from "next-intlayer";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { useContactInfo, useContactText } from "../ContactInfo";
-import { digits } from "@/lib/cms/siteContent";
+import { digits, extraHref } from "@/lib/cms/siteContent";
 
 const label = "text-xs text-white/60";
 const value = "font-medium text-white transition-colors duration-150 ease-in-out hover:text-[#C9A84C] cursor-pointer";
@@ -45,6 +45,20 @@ export default function FooterContact() {
                     <span className={`${label} mt-0.5`}>{text.hours || content.hoursValue?.value || "Mon–Sat, 9 AM–6 PM GST"}</span>
                 </div>
             </div>
+
+            {/* Extra details added in the admin portal, e.g. a second phone number */}
+            {contact.extras?.map((x) => {
+                const href = extraHref(x.value);
+                return (
+                    <div key={x.label + x.value} className="flex items-start gap-3">
+                        <Phone aria-hidden className={`${icon} opacity-0`} />
+                        <div className="flex flex-col">
+                            <span className={label}>{locale === "ar" ? x.labelAr || x.label : x.label}</span>
+                            {href ? <a href={href} className={`${value} break-all`} dir="ltr">{x.value}</a> : <span className="font-medium text-white">{x.value}</span>}
+                        </div>
+                    </div>
+                );
+            })}
 
             <a href={contact.mapLink} target="_blank" rel="noopener noreferrer" title="View on Google Maps" className="group flex items-start gap-3 cursor-pointer">
                 <MapPin className={icon} />

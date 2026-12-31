@@ -1,98 +1,46 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
 import { useIntlayer } from "next-intlayer";
+import ViewfinderStage, { type MissionValue } from "./ViewfinderStage";
+import { useViewfinder } from "./useViewfinder";
 
+/**
+ * Mission section. Desktop: the viewfinder, where the four values run through a frame as the page
+ * scrolls. Phones, tablets and reduced motion: the same four values as a plain list with photos.
+ */
 const EmpoweringSection = () => {
-    // Use the correct content key as in the content file
     const content = useIntlayer("businessEmpoweringSection");
+    const ref = useRef<HTMLElement>(null);
 
-    const values = [
-        {
-            icon: "/business/excellence.svg",
-            title: content.value1Title.value,
-            description: content.value1Description.value
-        },
-        {
-            icon: "/business/impact.svg",
-            title: content.value2Title.value,
-            description: content.value2Description.value
-        },
-        {
-            icon: "/business/partnership.svg",
-            title: content.value3Title.value,
-            description: content.value3Description.value
-        },
-        {
-            icon: "/business/innovation.svg",
-            title: content.value4Title.value,
-            description: content.value4Description.value
-        }
+    const values: MissionValue[] = [
+        { title: content.value1Title.value, description: content.value1Description.value, photo: "/redesign/value-excellence-d.jpg" },
+        { title: content.value2Title.value, description: content.value2Description.value, photo: "/redesign/value-social-c.jpg" },
+        { title: content.value3Title.value, description: content.value3Description.value, photo: "/redesign/value-partnership-c.jpg" },
+        { title: content.value4Title.value, description: content.value4Description.value, photo: "/redesign/value-innovation-f.jpg" },
     ];
+    const active = useViewfinder(ref, values.length);
 
     return (
-        <section id="mission" className="bg-white py-12 md:py-20 lg:py-24 px-6 md:px-12 lg:px-20">
-            <div className="max-w-[1400px] mx-auto flex flex-col gap-8">
+        <section ref={ref} id="mission" className="relative bg-white text-[#050E30] lg:motion-safe:h-[calc(100vh+2400px)]">
+            <ViewfinderStage title={content.title.value} description={content.description.value} values={values} active={active} />
 
-                {/* TOP: Title + Description */}
-                <div className="flex flex-col lg:flex-row gap-5 lg:gap-20">
-
-                    {/* Title */}
-                    <h2 className="lg:max-w-[900px] text-4xl md:text-5xl lg:text-5xl font-bold text-gray-900 leading-tight flex-1">
-                        {content.title.value}
-                    </h2>
-
-                    {/* Description */}
-                    <p className="text-gray-600 text-lg lg:text-[20px] leading-relaxed lg:max-w-[510px] lg:-translate-y-8 lg:mt-15">
-                        {content.description.value}
-                    </p>
-                </div>
-
-                {/* BOTTOM: Image + Cards */}
-                <div className="flex flex-col lg:flex-row gap-10 lg:-translate-y-5">
-
-                    {/* LEFT – Image container */}
-                    <div className="flex-shrink-0 lg:w-[45%]">
-                        <div className="relative w-full h-[500px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden shadow-xl">
-                            <Image
-                                src="/business/business.jpg"
-                                alt="Team collaboration"
-                                fill
-                                sizes="(min-width: 1024px) 45vw, 100vw"
-                                className="object-cover"
-                            />
-                        </div>
-                    </div>
-
-                    {/* RIGHT – Value Cards */}
-                    <div className="flex flex-col justify-between w-full lg:w-1/2 space-y-1">
-                        {values.map((value, index) => (
-                            <div
-                                key={index}
-                                className="group bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg transform-gpu transition-[transform,opacity,box-shadow,border-color] duration-300 flex items-start gap-4"
-                            >
-                                <div className="flex-shrink-0 w-16 h-20 bg-gradient-to-br  rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                    <Image
-                                        src={value.icon}
-                                        alt={value.title}
-                                        width={50}
-                                        height={50}
-                                        className="w-50 h-60"
-                                    />
-                                </div>
-
-                                <div className="flex-1 pr-15">
-                                    <h3 className="text-xl font-bold text-[#000000] mb-2">
-                                        {value.title}
-                                    </h3>
-                                    <p className="text-[#6B7280] leading-relaxed">
-                                        {value.description}
-                                    </p>
-                                </div>
+            {/* Phones, tablets and reduced motion */}
+            <div className="lg:motion-safe:hidden px-6 md:px-12 py-12 md:py-20">
+                <h2 className="text-4xl md:text-5xl font-bold leading-tight">{content.title.value}</h2>
+                <p className="mt-5 text-lg leading-relaxed text-gray-600 max-w-[510px]">{content.description.value}</p>
+                <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10">
+                    {values.map((v) => (
+                        <li key={v.title}>
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                                <Image src={v.photo} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
                             </div>
-                        ))}
-                    </div>
-
-                </div>
-
+                            <h3 className="mt-4 text-2xl font-bold">{v.title}</h3>
+                            <p className="mt-2 leading-relaxed text-gray-600">{v.description}</p>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );

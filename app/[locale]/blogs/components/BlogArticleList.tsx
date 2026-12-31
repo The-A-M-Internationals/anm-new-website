@@ -5,7 +5,8 @@ import { Clock, ArrowRight } from 'lucide-react';
 import { asSnapshot, type CmsDoc } from "@/lib/cms/shared";
 import { useCmsDocs } from "@/lib/cms/useCmsDocs";
 import { useIntlayer, useLocale } from "next-intlayer";
-import { articleLink } from "../articleFields";
+import { articleImage, articleLink } from "../articleFields";
+import ArticleReader from "./ArticleReader";
 
 // Article Interface
 export interface Article {
@@ -26,6 +27,8 @@ export interface Article {
     /** Markdown body: when set, "Read more" opens the article's own page on the site */
     body?: string;
     featureArticle: boolean;
+    /** Cover photo; empty = the title graphic */
+    image?: string;
     createdAt?: { seconds: number; nanoseconds: number };
 }
 
@@ -82,6 +85,7 @@ const BlogArticleList = ({ docs: serverDocs }: { docs?: CmsDoc[] }) => {
                         externalLink: data.externalLink,
                         body: data.body,
                         featureArticle: data.featureArticle,
+                        image: articleImage(data),
                         createdAt: data.createdAt,
                     };
                 });
@@ -117,8 +121,8 @@ const BlogArticleList = ({ docs: serverDocs }: { docs?: CmsDoc[] }) => {
         <div className="min-h-screen bg-white py-12 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
 
-                {/* HEADING */}
-                <div className="text-center">
+                {/* HEADING (on desktop the reader below carries the heading and the filters) */}
+                <div className="text-center lg:hidden">
                     <h2 className="text-3xl md:text-5xl font-bold mb-8 md:mb-12">
                         {content.headingPrefix.value} <span className="text-[#D4AF37]">{content.headingHighlight.value}</span>
                     </h2>
@@ -218,7 +222,7 @@ const BlogArticleList = ({ docs: serverDocs }: { docs?: CmsDoc[] }) => {
                 )}
 
                 {/* DESKTOP/TABLET FILTER BUTTONS */}
-                <div className="hidden md:flex flex-wrap w-fit mx-auto gap-3 mb-12 rounded-3xl md:rounded-3xl p-2 border border-gray-200 shadow items-center justify-center">
+                <div className="hidden md:flex lg:hidden flex-wrap w-fit mx-auto gap-3 mb-12 rounded-3xl md:rounded-3xl p-2 border border-gray-200 shadow items-center justify-center">
                     {filterOptions.map((filter) => (
                         <button
                             key={filter.key}
@@ -236,7 +240,30 @@ const BlogArticleList = ({ docs: serverDocs }: { docs?: CmsDoc[] }) => {
                 {loading ? (
                     <p className="text-gray-500 text-center text-lg">{content.loading.value}</p>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] lg:grid-cols-3 gap-8 md:gap-2 md:mx-auto">
+                    <>
+                    {/* Desktop: the reader. Titles on one side, a large preview of the pointed-at article on the other */}
+                    <ArticleReader
+                        className="hidden lg:grid"
+                        heading={<>{content.headingPrefix.value} <span className="text-[#C9A13B]">{content.headingHighlight.value}</span></>}
+                        filters={filterOptions}
+                        activeFilter={activeFilter}
+                        onFilter={setActiveFilter}
+                        readMore={content.readMoreButton.value}
+                        empty={content.emptyCategory.value}
+                        items={filteredArticles.map((a) => {
+                            const ar = locale === "ar";
+                            return {
+                                id: a.id, image: a.image || "", link: articleLink(a.id, a, locale),
+                                category: ar ? a.categoryAr || a.category : a.category,
+                                title: ar ? a.titleAr || a.title : a.title,
+                                description: ar ? a.descriptionAr || a.description : a.description,
+                                authors: ar ? a.authorsAr || a.authors : a.authors,
+                                readTime: ar ? a.readTimeAr || a.readTime : a.readTime,
+                            };
+                        })}
+                    />
+                    {/* Phones and tablets: the article cards */}
+                    <div className="lg:hidden grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-8 md:gap-2 md:mx-auto">
 
                         {/* ARTICLES LIST */}
                         <div className="lg:col-span-2 space-y-6 p-5 md:p-2">
@@ -342,6 +369,7 @@ const BlogArticleList = ({ docs: serverDocs }: { docs?: CmsDoc[] }) => {
                         </div>
 
                     </div>
+                    </>
                 )}
             </div>
         </div>

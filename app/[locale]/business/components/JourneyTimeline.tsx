@@ -2,21 +2,26 @@
 
 import React, { useRef } from 'react';
 import Image from 'next/image';
-import { useIntlayer } from "next-intlayer";
+import { useIntlayer, useLocale } from "next-intlayer";
+import type { JourneyRow } from "@/lib/cms/siteContent";
 import { useTimelineDraw } from "@/app/components/useTimelineDraw";
 
-const JourneyTimeline = () => {
+const JourneyTimeline = ({ rows }: { rows?: JourneyRow[] }) => {
     const content = useIntlayer("businessJourneyTimeline");
+    const { locale } = useLocale();
     const timelineRef = useRef<HTMLDivElement>(null);
     useTimelineDraw(timelineRef);
     // Text-only milestones (photos to follow); the text side alternates on desktop
-    const milestones = [
+    // Milestones from the admin portal (Our Journey), in their saved order; the built-in five if none could be read
+    const saved = (rows ?? []).map((r) => (locale === "ar" && r.textAr) || r.text).filter(Boolean);
+    const builtIn = [
         content.milestone1.value,
         content.milestone2.value,
         content.milestone3.value,
         content.milestone4.value,
         content.milestone5.value,
-    ].map((text, i) => ({
+    ];
+    const milestones = (saved.length ? saved : builtIn).map((text, i) => ({
         text,
         position: i % 2 === 0 ? "right" : "left",
     }));

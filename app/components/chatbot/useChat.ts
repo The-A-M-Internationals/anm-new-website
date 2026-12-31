@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 
 export type ChatFile = { name: string; type: string; data: string };
 export type Plan = Record<string, unknown>;
@@ -18,9 +18,19 @@ const DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingm
 const BY_EXTENSION: Record<string, string> = { pdf: "application/pdf", txt: "text/plain", docx: DOCX_TYPE };
 const ACCEPTED = ["application/pdf", "text/plain", DOCX_TYPE, "image/png", "image/jpeg", "image/gif", "image/webp"];
 
+// The conversation is kept for this browser tab, so it is still there after a refresh or a new page
+const SAVED = "anm-chat";
+function saved(): ChatMessage[] {
+  try { return JSON.parse(window.sessionStorage.getItem(SAVED) || "[]"); } catch { return []; }
+}
+
 /** The conversation: messages, the typed text, the attached file, and sending to /api/chat. */
-export function useChat() {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+export function useChat(onReply?: (question: string, reply: string) => void) {
+  const [messages, setMessages] = useState<ChatMessage[]>(saved);
+  useEffect(() => {
+    // attached files are not kept: they are large, and only the newest one is ever sent again
+    try { window.sessionStorage.setItem(SAVED, JSON.stringify(messages.slice(-40).map((m) => ({ ...m, file: undefined })))); } catch { /* storage full or blocked */ }
+  }, [messages]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [file, setFile] = useState<ChatFile | null>(null);
@@ -69,6 +79,7 @@ export function useChat() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setMessages([...next, { role: "assistant", content: data.reply, plan: data.plan, sources: data.sources }]);
+      onReply?.(content, String(data.reply || ""));
     } catch (e) {
       const content = (e instanceof Error && e.message) || "Something went wrong.";
       setMessages([...next, { role: "assistant", content, error: true }]);
